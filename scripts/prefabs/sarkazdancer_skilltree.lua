@@ -36,13 +36,59 @@ local function oneat(inst, data)
 end
 local function onchangeshadowlevel(inst, data)
     local extradamagemult = 0
-    for _, v in pairs(inst.components.inventory.equipslots) do
-        if v.components.shadowlevel and v.components.shadowlevel.level and type(v.components.shadowlevel.level) == 'number' then
-            extradamagemult = extradamagemult + v.components.shadowlevel.level
+    if inst.components.inventory ~= nil then
+        for _, v in pairs(inst.components.inventory.equipslots) do
+            if v ~= nil and v.components.shadowlevel ~= nil then
+                local level = v.components.shadowlevel:GetCurrentLevel()
+                if type(level) == "number" then
+                    extradamagemult = extradamagemult + level
+                end
+            end
         end
     end
-    inst.components.combat.damagemultiplier = 0.5 + extradamagemult * .1
-    inst.components.planardefense:AddBonus(inst, extradamagemult, 'sarkazdancer_skill_2_5')
+    if inst.components.combat ~= nil then
+        if extradamagemult > 0 then
+            inst.components.combat.externaldamagemultipliers:SetModifier(inst, 1 + extradamagemult * .2, "sarkazdancer_skill_2_5")
+        else
+            inst.components.combat.externaldamagemultipliers:RemoveModifier(inst, "sarkazdancer_skill_2_5")
+        end
+    end
+    if inst.components.planardefense ~= nil then
+        if extradamagemult > 0 then
+            inst.components.planardefense:AddBonus(inst, extradamagemult, "sarkazdancer_skill_2_5")
+        else
+            inst.components.planardefense:RemoveBonus(inst, "sarkazdancer_skill_2_5")
+        end
+    end
+end
+
+local function RefreshShadowAffinityBonuses(inst)
+    local tier = 0
+    if inst.sarkazdancer_skilltree_2_4 then
+        tier = 4
+    elseif inst.sarkazdancer_skilltree_2_3 then
+        tier = 3
+    elseif inst.sarkazdancer_skilltree_2_2 then
+        tier = 2
+    end
+    if tier == 0 then
+        if inst.components.damagetypebonus ~= nil then
+            inst.components.damagetypebonus:RemoveBonus("sarkaz", inst, "sarkazdancer_shadowbonus")
+            inst.components.damagetypebonus:RemoveBonus("lunar_aligned", inst, "sarkazdancer_shadowbonus")
+        end
+        if inst.components.damagetyperesist ~= nil then
+            inst.components.damagetyperesist:RemoveResist("shadow_aligned", inst, "sarkazdancer_lunarresist")
+        end
+        return
+    end
+    local delta = (tier - 1) * 0.1
+    if inst.components.damagetypebonus ~= nil then
+        inst.components.damagetypebonus:AddBonus("sarkaz", inst, 1 - delta, "sarkazdancer_shadowbonus")
+        inst.components.damagetypebonus:AddBonus("lunar_aligned", inst, 1 + delta, "sarkazdancer_shadowbonus")
+    end
+    if inst.components.damagetyperesist ~= nil then
+        inst.components.damagetyperesist:AddResist("shadow_aligned", inst, .9, "sarkazdancer_lunarresist")
+    end
 end
 
 local decorations = {
@@ -114,9 +160,12 @@ local function BuildSkillsData(SkillTreeFns)
             icon = "sarkazdancer_skillon",
             onactivate = function(inst)             --激活
                 inst:AddTag('sarkazdancer_skilltree_1_2')
+                inst:RemoveEventCallback("oneat", oneat)
                 inst:ListenForEvent("oneat", oneat) -- 吃深色花瓣回三维
             end,
             ondeactivate = function(inst)           --停止
+                inst:RemoveTag('sarkazdancer_skilltree_1_2')
+                inst:RemoveEventCallback("oneat", oneat)
             end,
             pos = { -69, 46 },
             connects = {
@@ -172,6 +221,8 @@ local function BuildSkillsData(SkillTreeFns)
                 inst:AddTag("sarkazdancer_skilltree_1_5")
             end,
             ondeactivate = function(inst) --停止
+                inst.sarkazdancer_skilltree_1_5 = false
+                inst:RemoveTag("sarkazdancer_skilltree_1_5")
             end,
             pos = { -144, 96 },
             connects = {
@@ -206,6 +257,8 @@ local function BuildSkillsData(SkillTreeFns)
                 inst:AddTag("player_shadow_aligned")
             end,
             ondeactivate = function(inst) --停止
+                inst.sarkazdancer_skilltree_2_1 = false
+                inst:RemoveTag("player_shadow_aligned")
             end,
             pos = { 31, -4 },
             connects = {
@@ -222,14 +275,11 @@ local function BuildSkillsData(SkillTreeFns)
             icon = "sarkazdancer_skillon",
             onactivate = function(inst) --激活
                 inst.sarkazdancer_skilltree_2_2 = true
-                inst.components.damagetypebonus:AddBonus(
-                    'sarkaz', inst, .9, 'sarkazdancer_shadowbonus')         --对萨卡兹生物伤害减少10%
-                inst.components.damagetypebonus:AddBonus(
-                    'lunar_aligned', inst, 1.1, 'sarkazdancer_shadowbonus') --对月亮阵营生物伤害增加10%
-                inst.components.damagetyperesist:AddResist(
-                    'shadow_aligned', inst, .9, 'sarkazdancer_lunarresist') --受到暗影阵营生物伤害减少10%
+                RefreshShadowAffinityBonuses(inst)
             end,
-            ondeactivate = function(inst)                                   --停止
+            ondeactivate = function(inst) --停止
+                inst.sarkazdancer_skilltree_2_2 = false
+                RefreshShadowAffinityBonuses(inst)
             end,
             pos = { 66, 46 },
             connects = {
@@ -246,14 +296,11 @@ local function BuildSkillsData(SkillTreeFns)
             icon = "sarkazdancer_skillon",
             onactivate = function(inst) --激活
                 inst.sarkazdancer_skilltree_2_3 = true
-                inst.components.damagetypebonus:AddBonus(
-                    'sarkaz', inst, .8, 'sarkazdancer_shadowbonus')         --对萨卡兹生物伤害减少20%
-                inst.components.damagetypebonus:AddBonus(
-                    'lunar_aligned', inst, 1.2, 'sarkazdancer_shadowbonus') --对月亮阵营生物伤害增加20%
-                inst.components.damagetyperesist:AddResist(
-                    'shadow_aligned', inst, .9, 'sarkazdancer_lunarresist') --受到暗影阵营生物伤害减少10%
+                RefreshShadowAffinityBonuses(inst)
             end,
-            ondeactivate = function(inst)                                   --停止
+            ondeactivate = function(inst) --停止
+                inst.sarkazdancer_skilltree_2_3 = false
+                RefreshShadowAffinityBonuses(inst)
             end,
             pos = { 76, -4 },
             connects = {
@@ -270,14 +317,11 @@ local function BuildSkillsData(SkillTreeFns)
             icon = "sarkazdancer_skillon",
             onactivate = function(inst) --激活
                 inst.sarkazdancer_skilltree_2_4 = true
-                inst.components.damagetypebonus:AddBonus(
-                    'sarkaz', inst, .7, 'sarkazdancer_shadowbonus')         --对萨卡兹生物伤害减少30%
-                inst.components.damagetypebonus:AddBonus(
-                    'lunar_aligned', inst, 1.3, 'sarkazdancer_shadowbonus') --对月亮阵营生物伤害增加30%
-                inst.components.damagetyperesist:AddResist(
-                    'shadow_aligned', inst, .9, 'sarkazdancer_lunarresist') --受到暗影阵营生物伤害减少10%
+                RefreshShadowAffinityBonuses(inst)
             end,
-            ondeactivate = function(inst)                                   --停止
+            ondeactivate = function(inst) --停止
+                inst.sarkazdancer_skilltree_2_4 = false
+                RefreshShadowAffinityBonuses(inst)
             end,
             pos = { 111, 16 },
             connects = {
@@ -294,10 +338,22 @@ local function BuildSkillsData(SkillTreeFns)
             icon = "sarkazdancer_skillon",
             onactivate = function(inst) --激活
                 inst.sarkazdancer_skilltree_2_5 = true
+                inst:RemoveEventCallback("equip", onchangeshadowlevel)
+                inst:RemoveEventCallback("unequip", onchangeshadowlevel)
                 inst:ListenForEvent("equip", onchangeshadowlevel)
                 inst:ListenForEvent("unequip", onchangeshadowlevel)
+                onchangeshadowlevel(inst)
             end,
             ondeactivate = function(inst) --停止
+                inst.sarkazdancer_skilltree_2_5 = false
+                inst:RemoveEventCallback("equip", onchangeshadowlevel)
+                inst:RemoveEventCallback("unequip", onchangeshadowlevel)
+                if inst.components.combat ~= nil then
+                    inst.components.combat.externaldamagemultipliers:RemoveModifier(inst, "sarkazdancer_skill_2_5")
+                end
+                if inst.components.planardefense ~= nil then
+                    inst.components.planardefense:RemoveBonus(inst, "sarkazdancer_skill_2_5")
+                end
             end,
             pos = { 141, 96 },
             connects = {
@@ -316,8 +372,17 @@ local function BuildSkillsData(SkillTreeFns)
                 inst.sarkazdancer_skilltree_2_6 = true
                 inst:AddTag("shadowdominance") --免疫影怪仇恨tag
                 inst:AddTag("sarkazdancer_2_6")
+                if inst._sarkazdancer_update_nightvision ~= nil then
+                    inst:_sarkazdancer_update_nightvision()
+                end
             end,
             ondeactivate = function(inst) --停止
+                inst.sarkazdancer_skilltree_2_6 = false
+                inst:RemoveTag("shadowdominance")
+                inst:RemoveTag("sarkazdancer_2_6")
+                if inst._sarkazdancer_update_nightvision ~= nil then
+                    inst:_sarkazdancer_update_nightvision()
+                end
             end,
             pos = { 36, 61 },
             button_decorations = decorations
@@ -361,9 +426,18 @@ local function BuildSkillsData(SkillTreeFns)
             icon = "sarkazdancer_skillon",
             onactivate = function(inst) --激活
                 inst.sarkazdancer_skilltree_3_3 = true
-                inst.components.builder.magic_bonus = 4
+                if inst.components.builder ~= nil then
+                    if inst._sarkazdancer_base_magic_bonus == nil then
+                        inst._sarkazdancer_base_magic_bonus = inst.components.builder.magic_bonus
+                    end
+                    inst.components.builder.magic_bonus = 4
+                end
             end,
             ondeactivate = function(inst) --停止
+                inst.sarkazdancer_skilltree_3_3 = false
+                if inst.components.builder ~= nil and inst._sarkazdancer_base_magic_bonus ~= nil then
+                    inst.components.builder.magic_bonus = inst._sarkazdancer_base_magic_bonus
+                end
             end,
             pos = { -4, 166 },
             button_decorations = decorations

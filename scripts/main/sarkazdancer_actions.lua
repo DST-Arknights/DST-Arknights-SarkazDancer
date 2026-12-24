@@ -1,4 +1,11 @@
 local function CanStrongAttackTarget(owner, target)
+    if ArkTargeting ~= nil then
+        return ArkTargeting.CanHit(owner, target, {
+            filter = function(_, ent)
+                return not ent:HasAnyTag("noaruadamage", "wall")
+            end,
+        })
+    end
     local combat = owner.components.combat
     return target ~= owner
         and target.components.health ~= nil
@@ -51,22 +58,26 @@ local function doareaattack(act)
             end
             --效果
             owner:DoTaskInTime(0, function()
-                local planar_damage = 0
-                if inst.components.planardamage then
-                    planar_damage = inst.components.planardamage:GetDamage() * multi
+                if not owner:IsValid() or owner.components.combat == nil then
+                    return
                 end
-                -- print('planar_damage=', planar_damage)                                                      -- owner.sg:GoToState("propattack")延迟0秒释放aoe
+                local electric_mult = owner.components.electricattacks and 1.5 or 1
+                local stimuli = owner.components.electricattacks and "electric" or "fire"
                 local x, y, z = owner.Transform:GetWorldPosition()
-                local ents = TheSim:FindEntities(x, y, z, sarkazdancer_castrange, { "_combat", "_health" }, --检测周围4格内的单位并获取两项属性
-                    { "INLIMBO", "noaruadamage", "companion", "wall" }, nil)                                --4种单位不索敌
+                local ents = TheSim:FindEntities(x, y, z, sarkazdancer_castrange, { "_combat", "_health" },
+                    { "INLIMBO", "noaruadamage", "companion", "wall" }, nil)
                 for _, v in ipairs(ents) do
-                    -- print("v=", v)
                     if CanStrongAttackTarget(owner, v) then
-                        v.components.combat:GetAttacked(owner, --令其被攻击
-                            owner.components.combat:CalcDamage(v, inst) *
-                            (owner.components.electricattacks and 1.5 or 1) * multi, inst,
-                            owner.components.electricattacks and "electric" or "fire",
-                            { planar = planar_damage }) ----倍率为1.5
+                        local dmg, spdmg = owner.components.combat:CalcDamage(v, inst, multi * electric_mult)
+                        if type(spdmg) == "table" then
+                            local scaled_spdmg = {}
+                            for kind, amount in pairs(spdmg) do
+                                scaled_spdmg[kind] = amount * multi
+                            end
+                            spdmg = scaled_spdmg
+                        end
+                        -- CalcDamage 已由源枢完成真伤转换，禁止重复调用 ConvertToTrueDamage
+                        v.components.combat:GetAttacked(owner, dmg, inst, stimuli, spdmg)
                     end
                 end
             end)

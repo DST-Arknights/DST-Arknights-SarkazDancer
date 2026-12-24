@@ -21,7 +21,6 @@ modimport("scripts/main/sarkazdancer_recipes.lua")
 modimport("scripts/main/sarkazdancer_tables.lua")
 modimport("scripts/main/sarkazdancer_actions.lua")
 modimport("scripts/main/sarkazdancer_foods.lua")
-modimport("scripts/main/sarkazdancer_upvaluehelper.lua")
 modimport("scripts/main/sarkazdancer_skills.lua")
 if not TheNet:IsDedicated() then
     modimport("scripts/main/sarkazdancer_ui.lua")

@@ -4,68 +4,55 @@ local assets = {
     Asset("IMAGE", "images/sarkazdancer/sarkazdancer_sabre.tex"),
     Asset("ATLAS", "images/sarkazdancer/sarkazdancer_sabre.xml"),
 }
-local prefabs =
-{
-} --加载相关预制物
 
--- 武器装备动画切换
 local function SetFxOwner(inst, owner)
-    if inst.sarkazdancer_sabre_fx == nil then
-        inst.sarkazdancer_sabre_fx = SpawnPrefab("sarkazdancer_sabre_fx1")
-    elseif inst.sarkazdancer_sabre_fx ~= nil and inst.sarkazdancer_sabre_fx:IsValid() then
+    if inst.sarkazdancer_sabre_fx ~= nil and inst.sarkazdancer_sabre_fx:IsValid() then
         inst.sarkazdancer_sabre_fx:Remove()
-        inst.sarkazdancer_sabre_fx = SpawnPrefab("sarkazdancer_sabre_fx1")
     end
+    inst.sarkazdancer_sabre_fx = nil
     inst._fxowner = owner
-    inst.sarkazdancer_sabre_fx.AnimState:SetBank("sarkazdancer_sabre") --地上动画
-    inst.sarkazdancer_sabre_fx.AnimState:SetBuild("sarkazdancer_items")
-    inst.sarkazdancer_sabre_fx.AnimState:PlayAnimation("swap_loop1", true)
-    if owner ~= nil then
-        inst.sarkazdancer_sabre_fx.entity:SetParent(owner.entity)
 
-        inst.sarkazdancer_sabre_fx.Follower:FollowSymbol(owner.GUID, "swap_object", 0, 0, 0, true)
-    else
-        --pass
+    if owner == nil then
+        return
+    end
+
+    local fx = SpawnPrefab("sarkazdancer_sabre_fx1")
+    if fx ~= nil then
+        fx.AnimState:SetBank("sarkazdancer_sabre")
+        fx.AnimState:SetBuild("sarkazdancer_items")
+        fx.AnimState:PlayAnimation("swap_loop1", true)
+        fx.entity:SetParent(owner.entity)
+        fx.Follower:FollowSymbol(owner.GUID, "swap_object", 0, 0, 0, true)
+        inst.sarkazdancer_sabre_fx = fx
     end
 end
 
 local function setdamage(inst)
-    if not inst.sarkazdancer_sabre_level then
-        inst.sarkazdancer_sabre_level = 0
-    end
-    if inst.sarkazdancer_sabre_level then
-        --print("inst.sarkazdancer_sabre_level=", inst.sarkazdancer_sabre_level)
-        inst.components.planardamage.basedamage = 50 + inst.sarkazdancer_sabre_level * 5
-    end
+    inst.sarkazdancer_sabre_level = inst.sarkazdancer_sabre_level or 0
+    inst.components.planardamage.basedamage = 50 + inst.sarkazdancer_sabre_level * 5
 end
 
-
-local function onkill(inst, data) --25%概率提升，但每4次有一次固定升级
-    if data.victim:HasTag("epic") then
+local function onkill(inst, data)
+    if data ~= nil and data.victim ~= nil and data.victim:HasTag("epic") then
         local victim = data.victim
         local attacker = data.attacker
         local handle = nil
-        if inst.components.inventory then
+        if inst.components.inventory ~= nil then
             for _, v in pairs(inst.components.inventory.equipslots) do
-                if v and v.prefab == 'sarkazdancer_sabre' then
+                if v ~= nil and v.prefab == "sarkazdancer_sabre" then
                     handle = v
                     break
                 end
             end
         end
-        if handle then
-            if not handle.sarkazdancer_sabre_level then
-                handle.sarkazdancer_sabre_level = 0
-            end
-            if attacker and attacker.components.combat and victim.components.health:IsDead() then
+        if handle ~= nil then
+            handle.sarkazdancer_sabre_level = handle.sarkazdancer_sabre_level or 0
+            if attacker ~= nil and attacker.components.combat ~= nil and victim.components.health:IsDead() then
                 if math.random() < .25 then
                     handle.sarkazdancer_sabre_level = handle.sarkazdancer_sabre_level + 1
                 end
             end
-            if not handle.sarkazdancer_sabre_level_fixed then
-                handle.sarkazdancer_sabre_level_fixed = 0
-            end
-            handle.sarkazdancer_sabre_level_fixed = handle.sarkazdancer_sabre_level_fixed + 1
+            handle.sarkazdancer_sabre_level_fixed = (handle.sarkazdancer_sabre_level_fixed or 0) + 1
             if handle.sarkazdancer_sabre_level_fixed >= 4 then
                 handle.sarkazdancer_sabre_level_fixed = 0
                 handle.sarkazdancer_sabre_level = handle.sarkazdancer_sabre_level + 1
@@ -110,20 +97,21 @@ local function onattack(inst, target, projectile)
 end
 
 local function restoresanity(owner)
-    if owner and owner.components.sanity then
+    if owner ~= nil and owner.components.sanity ~= nil then
         owner.components.sanity:DoDelta(1)
     end
 end
 
-local function onequip(inst, owner) --装备
+local function onequip(inst, owner)
     owner.AnimState:OverrideSymbol("swap_object", "gladiia_trident", "000")
-    --替换的动画部件	使用的动画	替换的文件夹（注意这里也是文件夹的名字）
     owner.AnimState:Show("ARM_carry")
     owner.AnimState:Hide("ARM_normal")
     SetFxOwner(inst, owner)
     inst:ListenForEvent("killed", onkill, owner)
-    owner.components.health.externalreductionmodifiers:SetModifier(inst, 5, "sarkazdancer_sabre") --5减伤
-    if owner.components.sanity then
+    if owner.components.health ~= nil then
+        owner.components.health.externalreductionmodifiers:SetModifier(inst, 5, "sarkazdancer_sabre")
+    end
+    if owner.components.sanity ~= nil then
         owner:ListenForEvent("attacked", restoresanity, owner)
         owner:ListenForEvent("onattackother", restoresanity, owner)
     end
@@ -136,11 +124,14 @@ local function onequip(inst, owner) --装备
     end
 end
 
-local function onunequip(inst, owner) --解除装备
+local function onunequip(inst, owner)
+    owner.AnimState:ClearOverrideSymbol("swap_object")
     owner.AnimState:Hide("ARM_carry")
     owner.AnimState:Show("ARM_normal")
     SetFxOwner(inst, nil)
-    owner.components.health.externalreductionmodifiers:SetModifier(inst, 0, "sarkazdancer_sabre") --5减伤
+    if owner.components.health ~= nil then
+        owner.components.health.externalreductionmodifiers:RemoveModifier(inst, "sarkazdancer_sabre")
+    end
     owner:RemoveEventCallback("killed", onkill, owner)
     owner:RemoveEventCallback("attacked", restoresanity, owner)
     owner:RemoveEventCallback("onattackother", restoresanity, owner)
@@ -150,12 +141,11 @@ local function onunequip(inst, owner) --解除装备
 end
 
 local function OnPreLoad(inst, data)
-    if data.sarkazdancer_sabre_level then
+    if data ~= nil and data.sarkazdancer_sabre_level then
         inst.sarkazdancer_sabre_level = data.sarkazdancer_sabre_level
     end
     setdamage(inst)
 end
-
 
 local function onsave(inst, data)
     data.sarkazdancer_sabre_level = inst.sarkazdancer_sabre_level or 0
@@ -174,108 +164,84 @@ local function OnCharged(inst)
 end
 
 local function AcceptTest(inst, item)
-    if item.prefab == "shadowheart" then
-        return true
-    end
-    return false
+    return item.prefab == "shadowheart"
 end
 
 local function onupgrade(inst, giver, item)
-    if inst then
-        if not inst.sarkazdancer_sabre_level then
-            inst.sarkazdancer_sabre_level = 0
-        end
-        inst.sarkazdancer_sabre_level = inst.sarkazdancer_sabre_level + 1
-
-        setdamage(inst)
-    end
+    inst.sarkazdancer_sabre_level = (inst.sarkazdancer_sabre_level or 0) + 1
+    setdamage(inst)
 end
 
 local function fn()
-    local inst = CreateEntity() -- 创建一个游戏实体实例
+    local inst = CreateEntity()
 
-    -- 为实体添加变换组件，使其能够进行位置、旋转等变换操作
     inst.entity:AddTransform()
-    -- 为实体添加动画状态组件，以便其可以播放动画
     inst.entity:AddAnimState()
-    -- 为实体添加声音发射器组件，使其能够播放音效
     inst.entity:AddSoundEmitter()
-    -- 为实体添加网络组件，以支持网络同步功能
     inst.entity:AddNetwork()
 
-    MakeInventoryPhysics(inst)            --物理
-    MakeInventoryFloatable(inst, "small") --漂浮
+    MakeInventoryPhysics(inst)
+    MakeInventoryFloatable(inst, "small")
 
-    ------------------------------------------------------------------------------
     inst.AnimState:SetBank("sarkazdancer_sabre")
     inst.AnimState:SetBuild("sarkazdancer_items")
     inst.AnimState:PlayAnimation("idle")
-    -- 设置动画
-    ------------------------------------------------------------------------------
+
     inst:AddTag("sarkazdancer_sabre")
     inst:AddTag("weapon")
     inst:AddTag("rechargeable")
 
-    -- 设置实体为原始状态，这通常是在实体创建时进行的初始化设置
     inst.entity:SetPristine()
     if not TheWorld.ismastersim then
         return inst
     end
-    ------------------------------------------------------------------------------
-    -- 添加“可检查”组件，使实体具有被玩家检查的能力
+
     inst:AddComponent("inspectable")
-    -- 添加“库存物品”组件，使实体能够被放入库存中
     inst:AddComponent("inventoryitem")
-    inst.components.inventoryitem.atlasname = "images/sarkazdancer/sarkazdancer_sabre.xml" --物品图标
-    ------------------------------------------------------------------------------
+    inst.components.inventoryitem.atlasname = "images/sarkazdancer/sarkazdancer_sabre.xml"
     inst:AddComponent("timer")
     inst:AddTag("shadowlevel")
 
-    -- 给实体添加武器组件
     inst:AddComponent("weapon")
     inst:AddComponent("planardamage")
-    inst.components.weapon:SetDamage(0)          --初始基础伤害
-    inst.components.weapon:SetRange(2)           --攻击距离
-    inst.components.planardamage.basedamage = 50 --初始位面伤害
+    inst.components.weapon:SetDamage(0)
+    inst.components.weapon:SetRange(2)
+    inst.components.planardamage.basedamage = 50
     inst.components.weapon:SetOnAttack(onattack)
     inst:ListenForEvent("sarkazdancer_sabre_onuseskill", onattack)
-    ------------------------------------------------------------------------------
 
-    inst:AddComponent("shadowlevel") --暗影等级
+    inst:AddComponent("shadowlevel")
     inst.components.shadowlevel:SetDefaultLevel(3)
     inst:AddComponent("trader")
     inst.components.trader:SetAcceptTest(AcceptTest)
     inst.components.trader.onaccept = onupgrade
-    -- 添加装备组件
 
     inst:AddComponent("equippable")
-    -- 设置装备时的回调函数
     inst.components.equippable:SetOnEquip(onequip)
-    -- 设置卸载装备时的回调函数
     inst.components.equippable:SetOnUnequip(onunequip)
     if TUNING.SARKAZDANCER_SABRE_FINITEUSE then
-        inst:AddComponent("finiteuses") --使用次数（叫耐久也可以）
+        inst:AddComponent("finiteuses")
         inst.components.finiteuses:SetMaxUses(500)
         inst.components.finiteuses:SetUses(500)
         inst.components.finiteuses:SetOnFinished(function()
             inst:Remove()
-        end) --没有耐久了移除武器
+        end)
     end
-
-    ------------------------------------------------------------------------------
-    --inst:AddComponent("useableitem")
 
     inst:AddComponent("sarkazdancer_sabre")
     inst:AddComponent("rechargeable")
     inst.components.rechargeable:SetOnDischargedFn(OnDischarged)
     inst.components.rechargeable:SetOnChargedFn(OnCharged)
-    ------------------------------------------------------------------------------
+
+    inst:ListenForEvent("onremove", function()
+        SetFxOwner(inst, nil)
+        StopRegen(inst)
+    end)
 
     inst.OnSave = onsave
     inst.OnPreLoad = OnPreLoad
 
-    return inst --返回物品
+    return inst
 end
 
 return Prefab("sarkazdancer_sabre", fn, assets)
--- Prefab("预制体名",创建预制体的函数fn,美术资源assets,其他预制体的引用prefabs)

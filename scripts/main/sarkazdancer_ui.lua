@@ -265,11 +265,11 @@ AddClassPostConstruct("widgets/redux/craftingmenu_widget", function(self)
 	end
 	self.sarkazdancer_shadow_tech_refresh_hooked = true
 
-	local old_refresh_view = self.recipe_grid.RefreshView
-	self.recipe_grid.RefreshView = function(grid, ...)
-		old_refresh_view(grid, ...)
+	ArkHookFunction(self.recipe_grid, "RefreshView", function(next, grid, ...)
+		local ret = next(grid, ...)
 		UpdateCraftingGridMarkers(self)
-	end
+		return ret
+	end)
 
 	UpdateCraftingGridMarkers(self)
 	RequestShadowTechState(self.owner)
@@ -284,10 +284,10 @@ AddClassPostConstruct("widgets/redux/craftingmenu_pinslot", function(self)
 	end
 	self.sarkazdancer_shadow_tech_refresh_hooked = true
 
-	local old_refresh = self.Refresh
-	self.Refresh = function(pin_slot, ...)
-		old_refresh(pin_slot, ...)
+	ArkHookFunction(self, "Refresh", function(next, pin_slot, ...)
+		local ret = next(pin_slot, ...)
 		UpdatePinMarker(pin_slot)
-	end
+		return ret
+	end)
 	UpdatePinMarker(self)
 end)

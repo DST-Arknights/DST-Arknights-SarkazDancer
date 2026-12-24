@@ -122,6 +122,38 @@ inst:AddTag("sarkazdancer_chestmizuki")
     health:SetMinHealth(1)
     health:StartRegen(10009, 0.1)
     local combat = inst:AddComponent("combat")
+    ArkHookFunction(combat, "GetAttacked", function(next, combat_self, attacker, damage, weapon, stimuli, spdamage, ...)
+        if stimuli ~= "sarkazdancer_chest_reflect_stun"
+            and attacker ~= nil
+            and not (attacker:HasTag("has_plant_medal") or attacker.prefab == "wormwood") then
+            local reflectdamage = 0
+            local reflectpercent = TUNING.SARKAZDANCER_REFLECTPERCENT or 0.4
+            if type(damage) == "number" then
+                reflectdamage = damage * reflectpercent
+                damage = 0
+            end
+            if type(spdamage) == "number" then
+                reflectdamage = reflectdamage + spdamage * reflectpercent
+                spdamage = 0
+            elseif type(spdamage) == "table" then
+                local copy_sp = shallowcopy(spdamage)
+                for k, v in pairs(copy_sp) do
+                    if type(v) == "number" then
+                        reflectdamage = reflectdamage + v * reflectpercent
+                        copy_sp[k] = 0
+                    end
+                end
+                spdamage = copy_sp
+            end
+            if attacker.components.health ~= nil then
+                attacker.components.health:DoDelta(-reflectdamage)
+                if attacker.components.combat ~= nil then
+                    attacker.components.combat:GetAttacked(combat_self.inst, 1, nil, "sarkazdancer_chest_reflect_stun")
+                end
+            end
+        end
+        return next(combat_self, attacker, damage, weapon, stimuli, spdamage, ...)
+    end)
     inst:AddTag("cannotmurder")
     local upgradeable = inst:AddComponent("upgradeable")
     upgradeable.upgradetype = UPGRADETYPES.CHEST

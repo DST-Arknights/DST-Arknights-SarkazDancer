@@ -307,40 +307,23 @@ local function SetDeathSanityPenalty(inst, amount)
 	end
 end
 
-local function SetMaxHealthWithoutHealing(inst, amount)
-	local health = inst.components.health
-	if health ~= nil then
-		health.maxhealth = ClampMaxStat(amount)
-		health:ForceUpdateHUD(true)
-	end
-end
+local HEALTH_ADD_MOD_KEY = "sarkazdancer_progression"
+local HEALTH_MULT_MOD_KEY = "sarkazdancer_thron_mult"
+local THRON_STAT_MOD_KEY = "sarkazdancer_thron"
 
-local function SetMaxHungerWithoutRefilling(inst, amount)
+local function ClampStatsWithoutRefilling(inst)
 	local hunger = inst.components.hunger
-	if hunger ~= nil then
-		hunger.max = ClampMaxStat(amount)
-		if hunger.current > hunger.max then
-			hunger:SetCurrent(hunger.max, true)
-		end
+	if hunger ~= nil and hunger.current > hunger.max then
+		hunger:SetCurrent(hunger.max, true)
 	end
-end
-
-local function SetMaxSanityWithoutRefilling(inst, amount)
 	local sanity = inst.components.sanity
 	if sanity ~= nil then
-		sanity.max = ClampMaxStat(amount)
 		local max_with_penalty = sanity:GetMaxWithPenalty()
 		if sanity.current > max_with_penalty then
 			sanity.current = max_with_penalty
 			sanity:DoDelta(0, true)
 		end
 	end
-end
-
-local function SetMaxStatsWithoutRefilling(inst, health, hunger, sanity)
-	SetMaxHealthWithoutHealing(inst, health)
-	SetMaxHungerWithoutRefilling(inst, hunger)
-	SetMaxSanityWithoutRefilling(inst, sanity)
 end
 
 local function RestoreBlackHealth(inst, amount)
@@ -424,25 +407,46 @@ local function GetPostThronHealthGain(inst, amount)
 	return amount
 end
 
-local function ApplyPersistentUpgrades(inst)
+local function RefreshMaxStatModifiers(inst)
 	local thron_count = math.max(0, math.floor(tonumber(inst.sarkazdancer_thron_count) or 0))
 	local crafted_count = CountCraftedShadowTech(inst)
-	local base_health = inst._sarkazdancer_base_health or TUNING.SARKAZDANCER_HEALTH
-	local target_health = base_health
-	if thron_count > 0 then
-		target_health = base_health * 2
-		target_health = target_health + (thron_count - 1) * TUNING.SARKAZDANCER_THRON_REPEAT_HEALTH_GAIN *
-			TUNING.SARKAZDANCER_POST_THRON_HEALTH_MULTIPLIER
-	end
-	target_health = target_health + crafted_count * GetPostThronHealthGain(inst, TUNING.SARKAZDANCER_SHADOW_TECH_HEALTH_GAIN)
-	SetMaxHealthWithoutHealing(inst, target_health)
+	local health_add = math.max(0, thron_count - 1) * TUNING.SARKAZDANCER_THRON_REPEAT_HEALTH_GAIN
+		+ crafted_count * TUNING.SARKAZDANCER_SHADOW_TECH_HEALTH_GAIN
+	local health_mult = thron_count > 0 and TUNING.SARKAZDANCER_POST_THRON_HEALTH_MULTIPLIER or 1
 
-	if thron_count > 0 then
-		inst.components.hunger.max = (inst._sarkazdancer_base_hunger or TUNING.SARKAZDANCER_HUNGER) +
-			TUNING.SARKAZDANCER_UPGRADE_MAXHUNGER
-		inst.components.sanity.max = (inst._sarkazdancer_base_sanity or TUNING.SARKAZDANCER_SANITY) +
-			TUNING.SARKAZDANCER_UPGRADE_MAXSANITY
+	local health = inst.components.health
+	if health ~= nil then
+		if health_add > 0 then
+			health.maxhealthaddmodifiers:SetModifier(inst, health_add, HEALTH_ADD_MOD_KEY)
+		else
+			health.maxhealthaddmodifiers:RemoveModifier(inst, HEALTH_ADD_MOD_KEY)
+		end
+		if health_mult ~= 1 then
+			health.maxhealthmultmodifiers:SetModifier(inst, health_mult, HEALTH_MULT_MOD_KEY)
+		else
+			health.maxhealthmultmodifiers:RemoveModifier(inst, HEALTH_MULT_MOD_KEY)
+		end
 	end
+
+	local hunger = inst.components.hunger
+	local sanity = inst.components.sanity
+	if thron_count > 0 then
+		if hunger ~= nil then
+			hunger.maxhungeraddmodifiers:SetModifier(inst, TUNING.SARKAZDANCER_UPGRADE_MAXHUNGER, THRON_STAT_MOD_KEY)
+		end
+		if sanity ~= nil then
+			sanity.maxsanityaddmodifiers:SetModifier(inst, TUNING.SARKAZDANCER_UPGRADE_MAXSANITY, THRON_STAT_MOD_KEY)
+		end
+	else
+		if hunger ~= nil then
+			hunger.maxhungeraddmodifiers:RemoveModifier(inst, THRON_STAT_MOD_KEY)
+		end
+		if sanity ~= nil then
+			sanity.maxsanityaddmodifiers:RemoveModifier(inst, THRON_STAT_MOD_KEY)
+		end
+	end
+
+	ClampStatsWithoutRefilling(inst)
 end
 
 local function OnShadowTechCrafted(inst, data)
@@ -453,9 +457,7 @@ local function OnShadowTechCrafted(inst, data)
 		return
 	end
 
-	SetMaxHealthWithoutHealing(inst,
-		inst.components.health.maxhealth +
-		GetPostThronHealthGain(inst, TUNING.SARKAZDANCER_SHADOW_TECH_HEALTH_GAIN))
+	RefreshMaxStatModifiers(inst)
 end
 
 local function OnRespawnedFromGhost(inst)
@@ -513,12 +515,6 @@ local function OnPreLoad(inst, data)
 	inst._sarkazdancer_legacy_shadow_tech_recipes =
 		data ~= nil and data.sarkazdancer_shadow_tech_recipes or nil
 
-	local max_stats = data ~= nil and data.sarkazdancer_max_stats or nil
-	inst._sarkazdancer_has_saved_max_stats = type(max_stats) == "table" and tonumber(max_stats.health) ~= nil and
-		tonumber(max_stats.hunger) ~= nil and tonumber(max_stats.sanity) ~= nil
-	if inst._sarkazdancer_has_saved_max_stats then
-		SetMaxStatsWithoutRefilling(inst, max_stats.health, max_stats.hunger, max_stats.sanity)
-	end
 	SetDeathSanityPenalty(inst, saved_death_sanity_penalty)
 end
 -- 获取装备物品的风度值函数
@@ -710,24 +706,34 @@ local function OnLoad(inst, data)
 		component:MergeCraftedRecipes(inst._sarkazdancer_legacy_shadow_tech_recipes)
 	end
 
-	if not inst._sarkazdancer_has_saved_max_stats then
-		ApplyPersistentUpgrades(inst)
-	end
+	RefreshMaxStatModifiers(inst)
 
 	inst._sarkazdancer_legacy_shadow_tech_recipes = nil
-	inst._sarkazdancer_has_saved_max_stats = nil
 end
 
 
-local function NightVision(inst)
-	if inst:HasTag("sarkazdancer_2_6") then
-		if TheWorld.state.isnight or TheWorld:HasTag("cave") then --洞穴也触发
-			inst.components.playervision:ForceNightVision(true)
-			inst.components.playervision:SetCustomCCTable("images/colour_cubes/purple_moon_cc.tex")
-		else
-			inst.components.playervision:ForceNightVision(false)
-			inst.components.playervision:SetCustomCCTable(nil)
-		end
+local function ApplyNightVisionVisual(inst)
+	if inst.components.playervision == nil then
+		return
+	end
+	local enabled = inst._sarkazdancer_nightvision ~= nil and inst._sarkazdancer_nightvision:value() == true
+	if enabled then
+		inst.components.playervision:ForceNightVision(true)
+		inst.components.playervision:SetCustomCCTable("images/colour_cubes/purple_moon_cc.tex")
+	else
+		inst.components.playervision:ForceNightVision(false)
+		inst.components.playervision:SetCustomCCTable(nil)
+	end
+end
+
+local function UpdateNightVision(inst)
+	if not TheWorld.ismastersim or inst._sarkazdancer_nightvision == nil then
+		return
+	end
+	local active = inst:HasTag("sarkazdancer_2_6") and (TheWorld.state.isnight or TheWorld:HasTag("cave"))
+	if inst._sarkazdancer_nightvision:value() ~= active then
+		inst._sarkazdancer_nightvision:set(active)
+		ApplyNightVisionVisual(inst)
 	end
 end
 
@@ -748,9 +754,13 @@ local common_postinit = function(inst)
 	inst._sarkazdancer_moondance_cd_end = net_float(inst.GUID,
 		"sarkazdancer.moondance_cd_end", "sarkazdancer_moondance_cd_dirty")
 	-- Preserve an early RPC snapshot if it arrived during entity creation.
+	inst._sarkazdancer_nightvision = net_bool(inst.GUID,
+		"sarkazdancer.nightvision", "sarkazdancer_nightvision_dirty")
 	inst._sarkazdancer_shadow_tech_recipe_state = inst._sarkazdancer_shadow_tech_recipe_state or {}
 
-	inst:DoPeriodicTask(2, NightVision) --夜视
+	if not TheNet:IsDedicated() then
+		inst:ListenForEvent("sarkazdancer_nightvision_dirty", ApplyNightVisionVisual)
+	end
 	--[[    if not TheWorld.ismastersim then
         inst.OnEntityReplicated = function(inst)
             inst.replica.container:WidgetSetup(TUNING.SARKAZDANCER_GOWN_WIDGET)
@@ -826,33 +836,19 @@ local master_postinit = function(inst)
 
 	inst.components.foodaffinity:AddPrefabAffinity("salsa", 1)
 	inst.components.foodaffinity:AddPrefabAffinity("petals_evil", 1)
-	-- 三维
-	inst.components.health:SetMaxHealth(TUNING.SARKAZDANCER_HEALTH) --最大生命值
-	inst.components.hunger:SetMax(TUNING.SARKAZDANCER_HUNGER)    --最大饱食度
-	inst.components.sanity:SetMax(TUNING.SARKAZDANCER_SANITY)    --最大精神
 
 	inst.sarkazdancer_thron_count = 0
 	inst.used_thron = false
 	inst.sarkazdancer_death_penalty_pending = false
 	inst.sarkazdancer_death_sanity_penalty = 0
-	inst._sarkazdancer_base_health = inst.components.health.maxhealth
-	inst._sarkazdancer_base_hunger = inst.components.hunger.max
-	inst._sarkazdancer_base_sanity = inst.components.sanity.max
+	inst._sarkazdancer_update_nightvision = UpdateNightVision
+	inst:WatchWorldState("isnight", UpdateNightVision)
+	inst:DoTaskInTime(0, UpdateNightVision)
 	inst._sarkazdancer_consume_thron = function(player)
 		local thron_count = math.max(0, math.floor(tonumber(player.sarkazdancer_thron_count) or 0))
-		if thron_count == 0 then
-			player.components.health.maxhealth = player.components.health.maxhealth * 2
-			player.components.health:ForceUpdateHUD(true)
-			player.components.hunger:SetMax(player.components.hunger.max + TUNING.SARKAZDANCER_UPGRADE_MAXHUNGER)
-			player.components.sanity:SetMax(player.components.sanity.max + TUNING.SARKAZDANCER_UPGRADE_MAXSANITY)
-		else
-			SetMaxHealthWithoutHealing(player,
-				player.components.health.maxhealth +
-				GetPostThronHealthGain(player, TUNING.SARKAZDANCER_THRON_REPEAT_HEALTH_GAIN))
-		end
-		thron_count = thron_count + 1
-		player.sarkazdancer_thron_count = thron_count
+		player.sarkazdancer_thron_count = thron_count + 1
 		player.used_thron = true
+		RefreshMaxStatModifiers(player)
 	end
 
 	-- 伤害系数

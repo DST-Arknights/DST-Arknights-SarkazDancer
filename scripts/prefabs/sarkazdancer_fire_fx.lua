@@ -57,26 +57,37 @@ local function settarget(inst, target, life, source)
                 local ents = TheSim:FindEntities(x, y, z, 20, TARGETS_MUST, TARGETS_CANT)
 
                 if #ents > 0 then
-                    --mimic playercontroller attack targeting
+                    local function IsThreat(actor, ent)
+                        if isplayer and ent.HostileToPlayerTest and ent.components.shadowsubmissive and not ent:HostileToPlayerTest(actor) then
+                            return false
+                        end
+                        if ent.components.combat:TargetIs(actor) then
+                            return true
+                        end
+                        if not TargetIsHostile(isplayer, actor, ent) then
+                            return false
+                        end
+                        if ent.components.follower ~= nil then
+                            local leader = ent.components.follower:GetLeader()
+                            if leader ~= nil and leader:HasTag("player") and not leader.components.combat:TargetIs(actor) then
+                                return false
+                            end
+                        end
+                        return true
+                    end
+
                     for i = #ents, 1, -1 do
                         local ent = ents[i]
-                        if not source.components.combat:CanTarget(ent) or
-                            source.components.combat:IsAlly(ent)
-                        then
+                        local ok
+                        if ArkTargeting ~= nil then
+                            ok = ArkTargeting.CanAutoTarget(source, ent, { threat = IsThreat })
+                        else
+                            ok = source.components.combat:CanTarget(ent)
+                                and not source.components.combat:IsAlly(ent)
+                                and IsThreat(source, ent)
+                        end
+                        if not ok then
                             table.remove(ents, i)
-                        elseif isplayer and ent.HostileToPlayerTest and ent.components.shadowsubmissive and not ent:HostileToPlayerTest(source) then
-                            --shadowsubmissive needs to ignore TargetIs() test,
-                            --since they have you targeted even when not hostile
-                            table.remove(ents, i)
-                        elseif not ent.components.combat:TargetIs(source) then
-                            if not TargetIsHostile(isplayer, source, ent) then
-                                table.remove(ents, i)
-                            elseif ent.components.follower then
-                                local leader = ent.components.follower:GetLeader()
-                                if leader and leader:HasTag("player") and not leader.components.combat:TargetIs(source) then
-                                    table.remove(ents, i)
-                                end
-                            end
                         end
                     end
                 end

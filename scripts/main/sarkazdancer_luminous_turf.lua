@@ -30,10 +30,10 @@ AddPrefabPostInit("turf_sarkazdancer_luminous_brick", function(inst)
     end
 
     if inst.components.deployable ~= nil and inst.components.deployable.ondeploy ~= nil then
-        local old_ondeploy = inst.components.deployable.ondeploy
-        inst.components.deployable.ondeploy = function(turf, pt, deployer)
-            old_ondeploy(turf, pt, deployer)
+        ArkHookFunction(inst.components.deployable, "ondeploy", function(next, turf, pt, deployer, ...)
+            local ret = next(turf, pt, deployer, ...)
             EnsureLuminousTurfLight(pt)
-        end
+            return ret
+        end)
     end
 end)
