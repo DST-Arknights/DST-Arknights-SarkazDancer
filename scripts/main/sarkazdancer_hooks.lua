@@ -35,8 +35,6 @@ local target_items = {
     "armor_sanity",
     "armor_voidcloth",
     "amulet",
-    "sketch",
-    "cane",
 }
 
 for _, prefab_name in ipairs(target_items) do

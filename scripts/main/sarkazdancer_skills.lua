@@ -748,6 +748,8 @@ RegisterArkSkill({
     hotkey = TUNING.sarkazdancer_skill,
     activationMode = CONSTANTS.ACTIVATION_MODE.MANUAL,
     energyRecoveryMode = CONSTANTS.ENERGY_RECOVERY_MODE.AUTO,
+    learnable = false,
+    hideBuffDuration = true,
     levels = {
         {
             activationEnergy = SHADOWSTEP_COOLDOWN,
@@ -805,6 +807,7 @@ RegisterArkSkill({
     hotkey = TUNING.SARKAZDANCER_MOONDANCE_KEY,
     activationMode = CONSTANTS.ACTIVATION_MODE.MANUAL,
     energyRecoveryMode = CONSTANTS.ENERGY_RECOVERY_MODE.AUTO,
+    learnable = false,
     levels = {
         {
             activationEnergy = TUNING.SARKAZDANCER_MOONDANCE_COOLDOWN,
@@ -856,6 +859,17 @@ RegisterArkSkill({
 -- ────────────────────────────────────────────────────────
 -- 月下舞步交互动作与邀请弹窗 RPC
 -- ────────────────────────────────────────────────────────
+-- 共舞/独舞期间禁止重新开启斯卡蒂小玩偶音乐，避免与月下舞步 BGM 叠加；允许手动停播。
+if ACTIONS.ARK_SKADI_DOLL_TOGGLE ~= nil then
+    ArkHookFunction(ACTIONS.ARK_SKADI_DOLL_TOGGLE, "fn", function(next, act, ...)
+        if act ~= nil and act.doer ~= nil and act.doer:HasTag("sarkazdancer_moondancing")
+            and act.invobject ~= nil and not act.invobject:HasTag("ark_skadi_doll_playing") then
+            return false
+        end
+        return next(act, ...)
+    end)
+end
+
 AddAction("SARKAZDANCER_SOLO_MOONDANCE", GetSkillText("ACTION_SOLO_MOONDANCE", "独舞"), function(act)
     return act.doer == act.target and StartSoloWaitingDance(act.doer)
 end)
