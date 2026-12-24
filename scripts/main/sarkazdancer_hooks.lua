@@ -336,7 +336,7 @@ end
 
 local SARKAZDANCER_PORTAL = Action({ rmb = true, do_not_locomote = true, map_action = true })
 SARKAZDANCER_PORTAL.id = "SARKAZDANCER_PORTAL"
-SARKAZDANCER_PORTAL.str = "全图传送"
+SARKAZDANCER_PORTAL.str = (STRINGS.SARKAZDANCER_UI and STRINGS.SARKAZDANCER_UI.ACTION_MAP_PORTAL) or "全图传送"
 SARKAZDANCER_PORTAL.fn = mapportal
 AddAction(SARKAZDANCER_PORTAL)
 AddStategraphActionHandler("wilson", ActionHandler(ACTIONS.SARKAZDANCER_PORTAL))

@@ -1,0 +1,590 @@
+msgid ""
+msgstr ""
+"Application: Don't Starve\n"
+"POT Version: 2.0\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER"
+msgid "萨卡兹舞者"
+msgstr "Sarkaz Dancer"
+
+msgctxt "STRINGS.SKIN_NAMES.SARKAZDANCER"
+msgid "萨卡兹舞者"
+msgstr "Sarkaz Dancer"
+
+msgctxt "STRINGS.CHARACTER_TITLES.sarkazdancer"
+msgid "萨卡兹舞者"
+msgstr "Sarkaz Dancer"
+
+msgctxt "STRINGS.CHARACTER_NAMES.sarkazdancer"
+msgid "萨卡兹舞者"
+msgstr "Sarkaz Dancer"
+
+msgctxt "STRINGS.CHARACTER_DESCRIPTIONS.sarkazdancer"
+msgid "你疑似欠仙人跳了"
+msgstr "She weaves shadows into deadly grace."
+
+msgctxt "STRINGS.CHARACTER_SURVIVABILITY.sarkazdancer"
+msgid "???"
+msgstr "???"
+
+msgctxt "STRINGS.CHARACTER_SURVIVABILITY.SARKAZDANCER"
+msgid "???"
+msgstr "???"
+
+msgctxt "STRINGS.CHARACTER_QUOTES.sarkazdancer"
+msgid "\" 博士从来不会拒绝萨卡兹少女的邀请。 \""
+msgstr "\" Doctor would never refuse an invitation from a Sarkaz girl. \""
+
+msgctxt "STRINGS.NAMES.sarkazdancer"
+msgid "萨卡兹舞者"
+msgstr "Sarkaz Dancer"
+
+msgctxt "STRINGS.CHARACTER_TITLES.sarkazdancer_mask"
+msgid "“侍者”"
+msgstr "\"Attendant\""
+
+msgctxt "STRINGS.CHARACTER_NAMES.sarkazdancer_mask"
+msgid "“侍者”"
+msgstr "\"Attendant\""
+
+msgctxt "STRINGS.CHARACTER_DESCRIPTIONS.sarkazdancer_mask"
+msgid "魔王的侍者，追随着暗影。"
+msgstr "An attendant of the Lord of Fiends, following the shadows."
+
+msgctxt "STRINGS.CHARACTER_SURVIVABILITY.sarkazdancer_mask"
+msgid "???"
+msgstr "???"
+
+msgctxt "STRINGS.CHARACTER_QUOTES.sarkazdancer_mask"
+msgid "\" 博士从来不会拒绝萨卡兹少女的邀请。 \""
+msgstr "\" Doctor would never refuse an invitation from a Sarkaz girl. \""
+
+msgctxt "STRINGS.NAMES.sarkazdancer_mask"
+msgid "“侍者”"
+msgstr "\"Attendant\""
+
+msgctxt "STRINGS.SARKAZDANCER_BLINK"
+msgid "强力击"
+msgstr "Power Strike"
+
+msgctxt "STRINGS.SARKAZDANCER_CHEST_RECYCLE"
+msgid "回收箱子"
+msgstr "Pack Chest"
+
+msgctxt "STRINGS.SARKAZDANCER_USETHRON"
+msgid "使用"
+msgstr "Use"
+
+msgctxt "STRINGS.SARKAZDANCER_EAT"
+msgid "吃"
+msgstr "Consume"
+
+msgctxt "STRINGS.SARKAZDANCER_FAKESWORD"
+msgid "契约影刀"
+msgstr "Pact Shadow Blade"
+
+msgctxt "STRINGS.SARKAZDANCER_CHANGEMOON"
+msgid "魔王的残响将月的帘纱合拢，为这片大地降下了暗影的幕布。"
+msgstr "The echo of the Lord of Fiends veils the moon, draping the land in shadow."
+
+msgctxt "STRINGS.SARKAZDANCER_CHANGEMOON_UNDERGROUND"
+msgid "悲伤在弥漫..."
+msgstr "Sorrow lingers in the air..."
+
+msgctxt "STRINGS.SARKAZDANCER_NOSKILLTREE"
+msgid "技能树未点亮"
+msgstr "Skill tree node not unlocked."
+
+msgctxt "STRINGS.SARKAZDANCER_ONSKILLCOOL"
+msgid "技能正在冷却"
+msgstr "Skill is on cooldown."
+
+msgctxt "STRINGS.SARKAZDANCER_NOT_ENOUGH_SANITY"
+msgid "理智不足，无法施放暗影舞步"
+msgstr "Not enough sanity for Shadow Step."
+
+msgctxt "STRINGS.sarkazdancer_gown_refuse"
+msgid "我并不能为它添加这项升级。"
+msgstr "I cannot apply this upgrade to it."
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.ANNOUNCE_SARKAZDANCER_NOT_ENOUGH_SANITY"
+msgid "理智不足，无法施放暗影舞步。"
+msgstr "Not enough sanity for Shadow Step."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.ANNOUNCE_SARKAZDANCER_NOT_ENOUGH_SANITY"
+msgid "理智不足，无法施放暗影舞步。"
+msgstr "Not enough sanity for Shadow Step."
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.ANNOUNCE_SARKAZDANCER_MOONDANCE_NIGHT_ONLY"
+msgid "月下舞步只能在夜晚使用。"
+msgstr "Moonlight Waltz can only be used at night."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.ANNOUNCE_SARKAZDANCER_MOONDANCE_NIGHT_ONLY"
+msgid "月下舞步只能在夜晚使用。"
+msgstr "Moonlight Waltz can only be used at night."
+
+msgctxt "STRINGS.sarkazdancer_gown_upgrade_raincoat"
+msgid "效果增加：防雷防水。"
+msgstr "Upgrade added: Lightning & rain protection."
+
+msgctxt "STRINGS.sarkazdancer_gown_upgrade_armordragonfly"
+msgid "效果增加：防火。"
+msgstr "Upgrade added: Fire resistance."
+
+msgctxt "STRINGS.sarkazdancer_gown_upgrade_trunkvest_winter"
+msgid "效果增加：240保暖值。"
+msgstr "Upgrade added: 240 winter insulation."
+
+msgctxt "STRINGS.sarkazdancer_gown_upgrade_hawaiianshirt"
+msgid "效果增加：240隔热值。"
+msgstr "Upgrade added: 240 summer insulation."
+
+msgctxt "STRINGS.sarkazdancer_gown_upgrade_armor_sanity"
+msgid "效果增加：暗影等级+1。"
+msgstr "Upgrade added: Shadow level +1."
+
+msgctxt "STRINGS.sarkazdancer_gown_upgrade_armor_voidcloth"
+msgid "效果增加：免疫负面理智光环，暗影等级+1。"
+msgstr "Upgrade added: Negative sanity aura immunity, Shadow level +1."
+
+msgctxt "STRINGS.sarkazdancer_gown_upgrade_amulet"
+msgid "效果增加：可以作祟复活（仅一次）"
+msgstr "Upgrade added: One-time haunt resurrection."
+
+msgctxt "STRINGS.SARKAZDANCER_SKILLS.SHADOWSTEP_NAME"
+msgid "暗影舞步"
+msgstr "Shadow Step"
+
+msgctxt "STRINGS.SARKAZDANCER_SKILLS.SHADOWSTEP_DESC"
+msgid "瞬移至鼠标位置并释放暗影火，期间短暂无敌。\n月黑或暗影幕布下消耗减半、冷却缩短至 0.5 秒。"
+msgstr "Blink to cursor, unleash shadow flames, and gain brief invincibility.\nHalf cost and 0.5s cooldown during new moon or Shadow Curtain."
+
+msgctxt "STRINGS.SARKAZDANCER_SKILLS.MOONDANCE_NAME"
+msgid "月下舞步"
+msgstr "Moonlight Waltz"
+
+msgctxt "STRINGS.SARKAZDANCER_SKILLS.MOONDANCE_DESC"
+msgid "仅夜晚可用。进入等待态后右键自己独舞，或右键近距离玩家邀舞；再次按键可取消等待且不进入冷却。"
+msgstr "Night only. Right-click yourself to dance solo, or a nearby player to invite.\nPress again while waiting to cancel without cooldown."
+
+msgctxt "STRINGS.SARKAZDANCER_BUFFS.HONEY_CRYSTAL_TITLE"
+msgid "蜜晶祝福"
+msgstr "Honey Crystal Blessing"
+
+msgctxt "STRINGS.SARKAZDANCER_BUFFS.HONEY_CRYSTAL_DESC"
+msgid "劳作效率翻倍"
+msgstr "Doubled work effectiveness."
+
+msgctxt "STRINGS.SARKAZDANCER_BUFFS.MOONNEW_TITLE"
+msgid "暗影幕布"
+msgstr "Shadow Curtain"
+
+msgctxt "STRINGS.SARKAZDANCER_BUFFS.MOONNEW_DESC"
+msgid "暗影舞步视为月黑强化"
+msgstr "Shadow Step behaves as if under a new moon."
+
+msgctxt "STRINGS.SARKAZDANCER_UI.ACTION_SOLO_MOONDANCE"
+msgid "独舞"
+msgstr "Dance Solo"
+
+msgctxt "STRINGS.SARKAZDANCER_UI.ACTION_INVITE_MOONDANCE"
+msgid "邀请共舞"
+msgstr "Invite to Dance"
+
+msgctxt "STRINGS.SARKAZDANCER_UI.ACTION_ACCEPT_MOONDANCE"
+msgid "接受共舞"
+msgstr "Accept Dance"
+
+msgctxt "STRINGS.SARKAZDANCER_UI.ACTION_MAP_PORTAL"
+msgid "全图传送"
+msgstr "Portal Teleport"
+
+msgctxt "STRINGS.SARKAZDANCER_UI.MOONDANCE_CANCEL_DAYTIME"
+msgid "天亮了，月下舞步已取消。"
+msgstr "Day has broken; Moonlight Waltz cancelled."
+
+msgctxt "STRINGS.SARKAZDANCER_UI.MOONDANCE_NO_RESPONSE"
+msgid "暂时没有舞伴回应。"
+msgstr "No dance partner responded."
+
+msgctxt "STRINGS.SARKAZDANCER_UI.MOONDANCE_INVITE_SENT"
+msgid "已向 %s 发出邀请。"
+msgstr "Sent a dance invitation to %s."
+
+msgctxt "STRINGS.SARKAZDANCER_UI.MOONDANCE_REJECTED"
+msgid "%s 拒绝了邀请。"
+msgstr "%s declined the invitation."
+
+msgctxt "STRINGS.SARKAZDANCER_UI.MOONDANCE_POPUP_TITLE"
+msgid "月下舞步邀请"
+msgstr "Moonlight Waltz Invitation"
+
+msgctxt "STRINGS.SARKAZDANCER_UI.MOONDANCE_POPUP_BODY"
+msgid "%s 邀请你共舞。"
+msgstr "%s invites you to dance."
+
+msgctxt "STRINGS.SARKAZDANCER_UI.MOONDANCE_POPUP_ACCEPT"
+msgid "接受"
+msgstr "Accept"
+
+msgctxt "STRINGS.SARKAZDANCER_UI.MOONDANCE_POPUP_REJECT"
+msgid "拒绝"
+msgstr "Decline"
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.ARK_POCKET"
+msgid "放条小鱼进去怎么样？"
+msgstr "How about slipping a little fish inside?"
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.ARK_SKADI_DOLL.GENERIC"
+msgid "呀，可爱蒂蒂！"
+msgstr "Oh, adorable Skadi!"
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.ARK_SKADI_DOLL.UPGRADED"
+msgid "呀，可爱蒂蒂！走起路来更轻快了。"
+msgstr "Oh, adorable Skadi! Steps feel much lighter now."
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER_SABRE"
+msgid "无惧之刃"
+msgstr "Fearless Blade"
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.SARKAZDANCER_SABRE"
+msgid "他站在城门前，为卡兹戴尔守住这处门户。"
+msgstr "He stood before the gate, guarding Kazdel."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.SARKAZDANCER_SABRE"
+msgid "他站在城门前，为卡兹戴尔守住这处门户。"
+msgstr "He stood before the gate, guarding Kazdel."
+
+msgctxt "STRINGS.RECIPE_DESC.SARKAZDANCER_SABRE"
+msgid "他站在城门前，为卡兹戴尔守住这处门户。"
+msgstr "He stood before the gate, guarding Kazdel."
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER_GOWN"
+msgid "舞者的礼服"
+msgstr "Dancer's Gown"
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.SARKAZDANCER_GOWN"
+msgid "以虚无来保护"
+msgstr "Protected by the void."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.SARKAZDANCER_GOWN"
+msgid "以虚无来保护"
+msgstr "Protected by the void."
+
+msgctxt "STRINGS.RECIPE_DESC.SARKAZDANCER_GOWN"
+msgid "以虚无来保护"
+msgstr "Protected by the void."
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER_PIECE"
+msgid "未叙魔王残片"
+msgstr "Untold Sovereign Shard"
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.SARKAZDANCER_PIECE"
+msgid "你是否会梦见，魔王遗失的回忆？"
+msgstr "Do you dream of the Sovereign's lost memories?"
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.SARKAZDANCER_PIECE"
+msgid "你是否会梦见，魔王遗失的回忆？"
+msgstr "Do you dream of the Sovereign's lost memories?"
+
+msgctxt "STRINGS.RECIPE_DESC.SARKAZDANCER_PIECE"
+msgid "你是否会梦见，魔王遗失的回忆？"
+msgstr "Do you dream of the Sovereign's lost memories?"
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER_THRON"
+msgid "饮泣之刺"
+msgstr "Weeping Thorn"
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.SARKAZDANCER_THRON"
+msgid "如怨如慕，如泣如诉。"
+msgstr "Like a quiet lament, weeping without end."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.SARKAZDANCER_THRON"
+msgid "如怨如慕，如泣如诉。"
+msgstr "Like a quiet lament, weeping without end."
+
+msgctxt "STRINGS.RECIPE_DESC.SARKAZDANCER_THRON"
+msgid "如怨如慕，如泣如诉。"
+msgstr "Like a quiet lament, weeping without end."
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER_CROWN"
+msgid "“文明的存续”"
+msgstr "\"Civilight Eterna\""
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.SARKAZDANCER_CROWN"
+msgid "小小的黑色王冠。"
+msgstr "A small black crown."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.SARKAZDANCER_CROWN"
+msgid "小小的黑色王冠。"
+msgstr "A small black crown."
+
+msgctxt "STRINGS.RECIPE_DESC.SARKAZDANCER_CROWN"
+msgid "小小的黑色王冠。"
+msgstr "A small black crown."
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER_BRAISEDEGGPLANT"
+msgid "红烧茄子"
+msgstr "Braised Eggplant"
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.SARKAZDANCER_BRAISEDEGGPLANT"
+msgid "下饭的神器。"
+msgstr "Goes great with rice."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.SARKAZDANCER_BRAISEDEGGPLANT"
+msgid "下饭的神器。"
+msgstr "Goes great with rice."
+
+msgctxt "STRINGS.RECIPE_DESC.SARKAZDANCER_BRAISEDEGGPLANT"
+msgid "下饭的神器。"
+msgstr "Goes great with rice."
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER_CORBSOUP"
+msgid "排骨玉米汤"
+msgstr "Corn & Rib Soup"
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.SARKAZDANCER_CORBSOUP"
+msgid "暖暖的，很贴心。"
+msgstr "Warm and comforting."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.SARKAZDANCER_CORBSOUP"
+msgid "暖暖的，很贴心。"
+msgstr "Warm and comforting."
+
+msgctxt "STRINGS.RECIPE_DESC.SARKAZDANCER_CORBSOUP"
+msgid "暖暖的，很贴心。"
+msgstr "Warm and comforting."
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER_TEMPORARYCROWN"
+msgid "或然面纱"
+msgstr "Veil of Contingency"
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.SARKAZDANCER_TEMPORARYCROWN"
+msgid "就像一层影子一样轻薄虚幻。"
+msgstr "Thin and illusory as a shadow."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.SARKAZDANCER_TEMPORARYCROWN"
+msgid "就像一层影子一样虚无缥缈。"
+msgstr "Fleeting and ethereal as a shadow."
+
+msgctxt "STRINGS.RECIPE_DESC.SARKAZDANCER_TEMPORARYCROWN"
+msgid "小小把戏！"
+msgstr "A little trick!"
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER_POTION"
+msgid "超级理智回魂药剂"
+msgstr "Super Sanity Elixir"
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.SARKAZDANCER_POTION"
+msgid "理智大还丹。"
+msgstr "A potent restorative for the mind."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.SARKAZDANCER_POTION"
+msgid "理智大还丹。"
+msgstr "A potent restorative for the mind."
+
+msgctxt "STRINGS.RECIPE_DESC.SARKAZDANCER_POTION"
+msgid ""
+msgstr ""
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER_CHESTMIZUKI"
+msgid "水月刺箱"
+msgstr "Mizuki Thorn Chest"
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.SARKAZDANCER_CHESTMIZUKI"
+msgid "峥嵘栋梁，一旦而摧。水月镜像，无心去来。"
+msgstr "Lofty beams crumble in an instant; reflections in water come and go."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.SARKAZDANCER_CHESTMIZUKI"
+msgid "峥嵘栋梁，一旦而摧。水月镜像，无心去来。"
+msgstr "Lofty beams crumble in an instant; reflections in water come and go."
+
+msgctxt "STRINGS.RECIPE_DESC.SARKAZDANCER_CHESTMIZUKI"
+msgid "峥嵘栋梁，一旦而摧。水月镜像，无心去来。"
+msgstr "Lofty beams crumble in an instant; reflections in water come and go."
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER_CHESTMIZUKI_ITEM"
+msgid "水月刺箱"
+msgstr "Mizuki Thorn Chest"
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.SARKAZDANCER_CHESTMIZUKI_ITEM"
+msgid "峥嵘栋梁，一旦而摧。水月镜像，无心去来。"
+msgstr "Lofty beams crumble in an instant; reflections in water come and go."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.SARKAZDANCER_CHESTMIZUKI_ITEM"
+msgid "峥嵘栋梁，一旦而摧。水月镜像，无心去来。"
+msgstr "Lofty beams crumble in an instant; reflections in water come and go."
+
+msgctxt "STRINGS.RECIPE_DESC.SARKAZDANCER_CHESTMIZUKI_ITEM"
+msgid "峥嵘栋梁，一旦而摧。水月镜像，无心去来。"
+msgstr "Lofty beams crumble in an instant; reflections in water come and go."
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER_CHESTJOKLUMARKAR"
+msgid "萨米刺箱"
+msgstr "Sami Thorn Chest"
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.SARKAZDANCER_CHESTJOKLUMARKAR"
+msgid "朔风吹雪遍天涯，荆棘丛深路转赊。"
+msgstr "North winds scatter snow afar; thorns twist the winding path."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.SARKAZDANCER_CHESTJOKLUMARKAR"
+msgid "朔风吹雪遍天涯，荆棘丛深路转赊。"
+msgstr "North winds scatter snow afar; thorns twist the winding path."
+
+msgctxt "STRINGS.RECIPE_DESC.SARKAZDANCER_CHESTJOKLUMARKAR"
+msgid "朔风吹雪遍天涯，荆棘丛深路转赊。"
+msgstr "North winds scatter snow afar; thorns twist the winding path."
+
+msgctxt "STRINGS.NAMES.SARKAZDANCER_CHESTJOKLUMARKAR_ITEM"
+msgid "萨米刺箱"
+msgstr "Sami Thorn Chest"
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.SARKAZDANCER_CHESTJOKLUMARKAR_ITEM"
+msgid "朔风吹雪遍天涯，荆棘丛深路转赊。"
+msgstr "North winds scatter snow afar; thorns twist the winding path."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.SARKAZDANCER_CHESTJOKLUMARKAR_ITEM"
+msgid "朔风吹雪遍天涯，荆棘丛深路转赊。"
+msgstr "North winds scatter snow afar; thorns twist the winding path."
+
+msgctxt "STRINGS.RECIPE_DESC.SARKAZDANCER_CHESTJOKLUMARKAR_ITEM"
+msgid "朔风吹雪遍天涯，荆棘丛深路转赊。"
+msgstr "North winds scatter snow afar; thorns twist the winding path."
+
+msgctxt "STRINGS.NAMES.TURF_SARKAZDANCER_LUMINOUS_BRICK"
+msgid "荧光砖地板"
+msgstr "Luminous Brick Turf"
+
+msgctxt "STRINGS.CHARACTERS.GENERIC.DESCRIBE.TURF_SARKAZDANCER_LUMINOUS_BRICK"
+msgid "要致富先修路"
+msgstr "Build roads first to prosper."
+
+msgctxt "STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.TURF_SARKAZDANCER_LUMINOUS_BRICK"
+msgid "要致富先修路"
+msgstr "Build roads first to prosper."
+
+msgctxt "STRINGS.RECIPE_DESC.TURF_SARKAZDANCER_LUMINOUS_BRICK"
+msgid "要致富先修路"
+msgstr "Build roads first to prosper."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_1_1_TITLE"
+msgid "暗影之力Ⅰ"
+msgstr "Shadow Power I"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_1_1_DESC"
+msgid "可以将花瓣1：1互相转化为恶魔花瓣"
+msgstr "Convert petals to dark petals 1:1."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_1_2_TITLE"
+msgid "暗影之力Ⅱ"
+msgstr "Shadow Power II"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_1_2_DESC"
+msgid "可以吃深色花瓣、噩梦燃料、纯粹恐惧,\n分别回复5,10,50点三维。"
+msgstr "Consume dark petals, nightmare fuel, and pure horror to restore 5/10/50 stats."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_1_3_TITLE"
+msgid "暗影之力Ⅲ"
+msgstr "Shadow Power III"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_1_3_DESC"
+msgid "消耗15理智和5%理智上限，\n获得一个持续10分钟的临时或然面纱,持续时间结束/卸下临时面纱后消失并返还理智上限。"
+msgstr "Spend 15 sanity and 5% max sanity cap for a 10-min temporary Veil."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_1_4_TITLE"
+msgid "暗影之力Ⅳ"
+msgstr "Shadow Power IV"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_1_4_DESC"
+msgid "消耗30理智和30%理智上限，\n获得一个持续10分钟的临时影刀，影刀耐久结束/持续时间结束/卸下临时影刀后消失并返还理智上限。"
+msgstr "Spend 30 sanity and 30% max sanity cap for a 10-min temporary Dark Sword."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_1_5_TITLE"
+msgid "暗影之力Ⅴ"
+msgstr "Shadow Power V"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_1_5_DESC"
+msgid "可以制作且使用饮泣之刺。"
+msgstr "Can craft and use the Weeping Thorn."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_1_6_TITLE"
+msgid "暗影之力MAX"
+msgstr "Shadow Power MAX"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_1_6_DESC"
+msgid "消耗200理智并扣除50饱食度，获得一个重生护符。"
+msgstr "Spend 200 sanity and 50 hunger to conjure a Life Giving Amulet."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_2_1_TITLE"
+msgid "暗影亲和Ⅰ"
+msgstr "Shadow Affinity I"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_2_1_DESC"
+msgid "获得绝望道具的转化配方。（威尔逊暗影线那个转化配方）"
+msgstr "Unlock Wilson-style shadow item conversion recipes."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_2_2_TITLE"
+msgid "暗影亲和Ⅱ"
+msgstr "Shadow Affinity II"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_2_2_DESC"
+msgid "对萨卡兹造成伤害减少10％，\n对月亮阵营生物造成的伤害提升10%，\n受到来自暗影阵营生物的伤害降低10%"
+msgstr "-10% dmg vs Sarkaz, +10% dmg vs lunar, -10% dmg taken from shadow."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_2_3_TITLE"
+msgid "暗影亲和Ⅲ"
+msgstr "Shadow Affinity III"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_2_3_DESC"
+msgid "对萨卡兹造成伤害减少20％，\n对月亮阵营生物造成的伤害提升20%，\n受到来自暗影阵营生物的伤害降低10%"
+msgstr "-20% dmg vs Sarkaz, +20% dmg vs lunar, -10% dmg taken from shadow."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_2_4_TITLE"
+msgid "暗影亲和Ⅳ"
+msgstr "Shadow Affinity IV"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_2_4_DESC"
+msgid "对萨卡兹造成伤害减少30％，\n对月亮阵营生物造成的伤害提升30%，\n受到来自暗影阵营生物的伤害降低10%"
+msgstr "-30% dmg vs Sarkaz, +30% dmg vs lunar, -10% dmg taken from shadow."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_2_5_TITLE"
+msgid "暗影亲和Ⅴ"
+msgstr "Shadow Affinity V"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_2_5_DESC"
+msgid "每有一点暗影等级，获得1点位面防御，攻击倍率提升0.1"
+msgstr "Gain +1 planar defense and +0.1 damage multiplier per shadow level."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_2_6_TITLE"
+msgid "暗影亲和MAX"
+msgstr "Shadow Affinity MAX"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_2_6_DESC"
+msgid "获得夜视且不受查理攻击。\n暗影生物不会主动仇恨舞者。"
+msgstr "Gain night vision, Charlie immunity, and shadow creature neutrality."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_3_1_TITLE"
+msgid "诅咒之谜α"
+msgstr "Mystery of Curse α"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_3_1_DESC"
+msgid "可以主动捡起诅咒饰品且将诅咒饰品1：1制作成纯粹恐惧。"
+msgstr "Pick up cursed trinkets safely and craft them into pure horror 1:1."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_3_2_TITLE"
+msgid "诅咒之谜β"
+msgstr "Mystery of Curse β"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_3_2_DESC"
+msgid "可以制作树精守卫雕像。"
+msgstr "Can craft the Treeguard Idol."
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_3_3_TITLE"
+msgid "诅咒之谜γ"
+msgstr "Mystery of Curse γ"
+
+msgctxt "STRINGS.SKILLTREE.SARKAZDANCER.NODE_3_3_DESC"
+msgid "自带魔法2本科技"
+msgstr "Built-in Shadow Manipulator crafting tier."

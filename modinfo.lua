@@ -107,6 +107,18 @@ end
 
 configuration_options =
 {
+    AddTitle("语言 / Language"),
+    {
+        name = "language",
+        label = "语言 / Language",
+        hover = "选择模组显示语言 / Select mod language.",
+        options = {
+            { description = "自动 / Auto", data = "auto" },
+            { description = "简体中文", data = "zh" },
+            { description = "English", data = "en" },
+        },
+        default = "auto"
+    },
     AddTitle("键位"),
     {
         name = "sarkazdancer_skill",
