@@ -1,33 +1,68 @@
-local assets = {
-    Asset("ANIM", "anim/sarkazdancer.zip"), Asset("ANIM", "anim/sarkazdancer_items.zip"),
-    Asset("ATLAS",
-        "images/sarkazdancer/sarkazdancer_pocket.xml"),
-    Asset("IMAGE",
-        "images/sarkazdancer/sarkazdancer_pocket.tex"),
-    Asset("INV_IMAGE", "sarkazdancer_pocket_open")
-}
-local prefabs = {}
+local containers = require("containers")
 
-local function OnOpen(inst)
-    if not inst.components.inventoryitem:IsHeld() then
-        inst.AnimState:PlayAnimation("open")
-        inst.AnimState:PushAnimation("opend", false)
-    else
-        inst.AnimState:PlayAnimation("opend", false)
+local function HasPocketLayout()
+    return containers ~= nil and containers.params ~= nil and containers.params.ark_pocket ~= nil
+end
+
+local function ReturnRejectedItems(rejected, parent, fallback_pos)
+    if #rejected == 0 then
+        return
     end
-    if inst._opentask ~= nil then
-        inst._opentask:Cancel()
-        inst._opentask = nil
+    for _, item in ipairs(rejected) do
+        if item:IsValid() then
+            local placed = parent ~= nil and parent:GiveItem(item) or false
+            if not placed then
+                item.Transform:SetPosition(fallback_pos[1], fallback_pos[2], fallback_pos[3])
+            end
+        end
     end
 end
 
-local function OnClose(inst)
-    if not inst.components.inventoryitem:IsHeld() then
-        inst.AnimState:PlayAnimation("close")
-        inst.AnimState:PushAnimation("closed", false)
-    else
-        inst.AnimState:PlayAnimation("closed", false)
+local function MigratePocket(inst)
+    if not inst:IsValid() then
+        return
     end
+    if not PrefabExists("ark_pocket") then
+        print("[SarkazDancer] Warning: ark_pocket not loaded; removing legacy sarkazdancer_pocket.")
+        inst:Remove()
+        return
+    end
+
+    local replacement = SpawnPrefab("ark_pocket")
+    if replacement == nil then
+        return
+    end
+
+    local rejected = {}
+    local src_container = inst.components.container
+    local dst_container = replacement.components.container
+    if src_container ~= nil and dst_container ~= nil then
+        for slot = 1, src_container:GetNumSlots() do
+            local item = src_container:RemoveItemBySlot(slot)
+            if item ~= nil and not dst_container:GiveItem(item, slot) then
+                table.insert(rejected, item)
+            end
+        end
+    end
+
+    local x, y, z = inst.Transform:GetWorldPosition()
+    local parent = inst.components.inventoryitem ~= nil and inst.components.inventoryitem:GetContainer() or nil
+    if parent ~= nil then
+        local owner_ent = parent.inst
+        if owner_ent ~= nil and owner_ent:IsValid() then
+            x, y, z = owner_ent.Transform:GetWorldPosition()
+        end
+        local slot = parent:GetItemSlot(inst)
+        inst:Remove()
+        if not parent:GiveItem(replacement, slot) then
+            replacement.Transform:SetPosition(x, y, z)
+        end
+    else
+        inst:Remove()
+        replacement.Transform:SetPosition(x, y, z)
+    end
+
+    ReturnRejectedItems(rejected, parent, { x, y, z })
 end
 
 local function fn()
@@ -35,36 +70,31 @@ local function fn()
 
     inst.entity:AddTransform()
     inst.entity:AddAnimState()
-    inst.entity:AddSoundEmitter()
     inst.entity:AddNetwork()
-    inst.AnimState:SetBank("sarkazdancer_pocket")
-    inst.AnimState:SetBuild('sarkazdancer_items')
-    inst.AnimState:PlayAnimation("closed")
 
-    MakeInventoryFloatable(inst, "med", nil, 0.75)
     MakeInventoryPhysics(inst)
+
     inst.entity:SetPristine()
+
     if not TheWorld.ismastersim then
-        inst.OnEntityReplicated = function(inst)
-            inst.replica.container:WidgetSetup(TUNING.SARKAZDANCER_POCKET_WIDGET)
+        inst.OnEntityReplicated = function(ent)
+            if ent.replica.container ~= nil and HasPocketLayout() then
+                ent.replica.container:WidgetSetup("ark_pocket")
+            end
         end
         return inst
     end
 
-    inst:AddComponent("inventoryitem")
-    inst.components.inventoryitem.imagename = "sarkazdancer_pocket"
-    inst.components.inventoryitem.atlasname = "images/sarkazdancer/sarkazdancer_pocket.xml"
     inst:AddComponent("inspectable")
-    inst:AddComponent("container") --背包组件
-    inst.components.container:WidgetSetup(TUNING.SARKAZDANCER_POCKET_WIDGET)
-    inst.components.container.canbeopened = true
-    inst.components.container.onopenfn = OnOpen
-    inst.components.container.onclosefn = OnClose
-    inst:AddComponent("preserver")
-    inst.components.preserver:SetPerishRateMultiplier(0)
+    inst:AddComponent("inventoryitem")
+    inst:AddComponent("container")
+    if HasPocketLayout() then
+        inst.components.container:WidgetSetup("ark_pocket")
+    end
 
-    MakeHauntableLaunch(inst)
+    inst:DoTaskInTime(0, MigratePocket)
 
     return inst
 end
-return Prefab('sarkazdancer_pocket', fn, assets, prefabs)
+
+return Prefab("sarkazdancer_pocket", fn)

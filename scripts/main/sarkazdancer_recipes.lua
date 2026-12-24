@@ -33,23 +33,6 @@ AddRecipe2(
     { "CHARACTER", "MODS", "ARMOUR", "CLOTHING", "MAGIC" }
 )
 AddRecipe2(
-    "sarkazdancer_pocket",                --袋子
-    {
-        Ingredient("opalpreciousgem", 1), --1彩虹宝石
-        Ingredient("tentaclespots", 2),   --2触手皮
-
-    },
-    TECH.NONE,                                                 --无限制
-    {
-        atlas = "images/sarkazdancer/sarkazdancer_pocket.xml", --纹理
-        image = "sarkazdancer_pocket.tex",                     --图像
-        product = "sarkazdancer_pocket",                       --产品
-        numtogive = 1,                                         --给予数量
-        tag = "sarkazdancer"                                   --只有萨卡兹舞者能做
-    },
-    { "CHARACTER", "MODS", "RESTORATION" }
-)
-AddRecipe2(
     "sarkazdancer_thron",                                     --刺
     {
         Ingredient("horrorfuel", 15),                         --15纯粹恐惧
@@ -68,24 +51,6 @@ AddRecipe2(
     { "CHARACTER", "MODS", "MAGIC" }
 )
 
-AddRecipe2(
-    "sarkazdancer_doll",                  --娃娃
-    {
-        Ingredient("turf_shellbeach", 2), --2贝壳地皮
-        Ingredient("beefalowool", 2),     --2牛毛
-        Ingredient("silk", 2),            --2蜘蛛丝
-
-    },
-    TECH.NONE,                                               --无限制
-    {
-        atlas = "images/sarkazdancer/sarkazdancer_doll.xml", --纹理
-        image = "sarkazdancer_doll.tex",                     --图像
-        product = "sarkazdancer_doll",                       --产品
-        numtogive = 1,                                       --给予数量
-        tag = "sarkazdancer"                                 --只有萨卡兹舞者能做
-    },
-    { "CHARACTER", "MODS" }
-)
 AddRecipe2(
     "sarkazdancer_petals_evil",  --深色花瓣
     {

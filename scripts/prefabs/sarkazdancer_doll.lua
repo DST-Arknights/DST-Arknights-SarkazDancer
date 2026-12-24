@@ -1,162 +1,74 @@
-local assets = {
-    Asset("ANIM", "anim/sarkazdancer.zip"),
-    Asset("ANIM", "anim/sarkazdancer_items.zip"),
-    Asset("ANIM", "anim/sarkazdancer_doll.zip"),
-    Asset("ATLAS",
-        "images/sarkazdancer/sarkazdancer_doll.xml"),
-    Asset("IMAGE",
-        "images/sarkazdancer/sarkazdancer_doll.tex"),
-    Asset("SOUNDPACKAGE", "sound/sarkazdancer_doll.fev"), --bgm音效
-    Asset("SOUND", "sound/sarkazdancer_doll.fsb"),
-}
-local prefabs = {}
-local function OnEquip(inst, owner)
-    owner.AnimState:Show("ARM_carry")  --装备武器后，持有者 持有之手 显示出来
-    owner.AnimState:Hide("ARM_normal") --装备武器后，持有者 空闲之手 隐藏 （在动画里，持有手 和 空闲手 是 在一起的，根据不同的情况 来选择 谁隐藏 谁显示）
-    owner.AnimState:SetMultiSymbolExchange("swap_object", "hand")
-    owner.AnimState:OverrideSymbol("swap_object", "sarkazdancer_doll", "0")
-    owner:AddTag("sarkazdancer_notarget") --装备时，给持有者 添加 不被仇恨的标签
-    owner:AddTag("notarget")              --装备时，给持有者 添加 不被仇恨的标签
-    if inst.sarkazdancer_doll_given then
-        if owner.components.drownable and owner.components.drownable.enabled then
-            owner.components.drownable.enabled = false
-            owner.Physics:ClearCollisionMask()
-            owner.Physics:CollidesWith(COLLISION.GROUND)
-            owner.Physics:CollidesWith(COLLISION.OBSTACLES)
-            owner.Physics:CollidesWith(COLLISION.SMALLOBSTACLES)
-            owner.Physics:CollidesWith(COLLISION.CHARACTERS)
-            owner.Physics:CollidesWith(COLLISION.GIANTS)
+local function MigrateDoll(inst)
+    if not inst:IsValid() then
+        return
+    end
+    if not PrefabExists("ark_skadi_doll") then
+        print("[SarkazDancer] Warning: ark_skadi_doll not loaded; removing legacy sarkazdancer_doll.")
+        inst:Remove()
+        return
+    end
+
+    local replacement = SpawnPrefab("ark_skadi_doll")
+    if replacement == nil then
+        return
+    end
+
+    if inst._migrated_cane and replacement.SetUpgradedCane ~= nil then
+        replacement:SetUpgradedCane(true)
+    end
+
+    local invitem = inst.components.inventoryitem
+    local equipped = inst.components.equippable ~= nil and inst.components.equippable:IsEquipped()
+    local owner = invitem ~= nil and invitem.owner or nil
+
+    if equipped and owner ~= nil and owner.components.inventory ~= nil then
+        inst:Remove()
+        owner.components.inventory:Equip(replacement)
+    else
+        local parent = invitem ~= nil and invitem:GetContainer() or nil
+        if parent ~= nil then
+            local slot = parent:GetItemSlot(inst)
+            inst:Remove()
+            parent:GiveItem(replacement, slot)
         else
-            inst.owner_cant_drown = true
+            local x, y, z = inst.Transform:GetWorldPosition()
+            inst:Remove()
+            replacement.Transform:SetPosition(x, y, z)
         end
     end
 end
 
-
-local function OnUnequip(inst, owner)
-    owner.AnimState:ClearSymbolExchanges()
-    owner.AnimState:ClearOverrideSymbol("swap_object")
-    owner.AnimState:Hide("ARM_carry")            --卸下武器后，持有者 持有之手 隐藏
-    owner.AnimState:Show("ARM_normal")           --卸下武器后，持有者 空闲之手 显示（原理同上）
-    if owner:HasTag("sarkazdancer_notarget") then
-        owner:RemoveTag("sarkazdancer_notarget") --卸下时，移除 不被仇恨的标签
-        owner:RemoveTag("notarget")              --卸下时，移除 不被仇恨的标签
-    end
-    inst.SoundEmitter:KillSound("sarkazdancer_doll_undertide")
-    inst.sarkazdancer_doll_playing = false
-    if inst.sarkazdancer_doll_given then
-        if (not inst.owner_cant_drown) and owner.components.drownable then
-            owner.Physics:ClearCollisionMask()
-            owner.components.drownable.enabled = true
-            owner.Physics:CollidesWith(COLLISION.GROUND)
-            owner.Physics:CollidesWith(COLLISION.WORLD)
-            owner.Physics:CollidesWith(COLLISION.OBSTACLES)
-            owner.Physics:CollidesWith(COLLISION.SMALLOBSTACLES)
-            owner.Physics:CollidesWith(COLLISION.CHARACTERS)
-            owner.Physics:CollidesWith(COLLISION.GIANTS)
-        else
-            inst.owner_cant_drown = false
-        end
+local function OnLoad(inst, data)
+    if data ~= nil and data.sarkazdancer_cane_given then
+        inst._migrated_cane = true
     end
 end
-
-local function onuse(inst)
-    if inst.sarkazdancer_doll_playing then
-        inst.sarkazdancer_doll_playing = false
-        inst.SoundEmitter:KillSound("sarkazdancer_doll_undertide")
-    else
-        inst.sarkazdancer_doll_playing = true
-        inst.SoundEmitter:PlaySound("sarkazdancer_doll/undertide/undertide", "sarkazdancer_doll_undertide", 0.5)
-    end
-    return false
-end
-
-local function AcceptTest(inst, item)
-    --print('item.prefab=', item.prefab)
-    --print('item.prefabname=', item.prefabname)
-    --print("item.replica.named._name:value()", item.replica.named and item.replica.named._name:value() or "nil")
-    local sketchname = item.GetSpecificSketchPrefab and item:GetSpecificSketchPrefab() or nil
-    if sketchname and sketchname == "chesspiece_crabking_sketch" then
-        return true
-    elseif item.prefab == "cane" then
-        return true
-    else
-        return false
-    end
-end
-
-local function upgrade(inst, giver, item)
-    if item.prefab == "cane" then
-        inst.sarkazdancer_cane_given = true
-        inst.components.equippable.walkspeedmult = 1 + 0.25 --移速加成
-    else
-        inst.sarkazdancer_doll_given = true
-    end
-end
-
-local function refuse(inst, giver, item)
-    if giver.components.talker then
-        giver.components.talker:Say(STRINGS.sarkazdancer_gown_refuse)
-    end
-end
-local OnLoad = function(inst, data)
-    if data ~= nil then
-        inst.sarkazdancer_doll_given = data.sarkazdancer_doll_given
-        inst.sarkazdancer_cane_given = data.sarkazdancer_cane_given
-    end
-    if inst.sarkazdancer_cane_given then
-        inst.components.equippable.walkspeedmult = 1 + 0.25 --移速加成
-    end
-end
-local OnSave = function(inst, data)
-    data.sarkazdancer_doll_given = inst.sarkazdancer_doll_given
-    data.sarkazdancer_cane_given = inst.sarkazdancer_cane_given
-end
-
 
 local function fn()
     local inst = CreateEntity()
 
     inst.entity:AddTransform()
     inst.entity:AddAnimState()
-    inst.entity:AddSoundEmitter()
     inst.entity:AddNetwork()
-    inst.AnimState:SetBank("sarkazdancer_doll")
-    inst.AnimState:SetBuild('sarkazdancer_items')
-    inst.AnimState:PlayAnimation("idle")
 
-    inst:AddTag("sarkazdancer_doll")
-
-    MakeInventoryFloatable(inst, "med", nil, 0.75)
     MakeInventoryPhysics(inst)
+
     inst.entity:SetPristine()
+
     if not TheWorld.ismastersim then
         return inst
     end
 
-    inst:AddComponent("useableitem")
-    inst.components.useableitem:SetOnUseFn(onuse)
+    inst._migrated_cane = false
 
-    inst:AddComponent("trader")                      --交易组件
-    inst.components.trader:SetAcceptTest(AcceptTest) --检测是否需要
-    inst.components.trader.onaccept = upgrade        --需要时属性提升
-    inst.components.trader.onrefuse = refuse         --不需要时
-
-    inst:AddComponent("equippable")
-    inst.components.equippable.dapperness = TUNING.SARKAZDANCER_DARPERNESS
-    inst.components.equippable:SetOnEquip(OnEquip)
-    inst.components.equippable:SetOnUnequip(OnUnequip)
-
-    inst:AddComponent("inventoryitem")
-    inst.components.inventoryitem.imagename = "sarkazdancer_doll"
-    inst.components.inventoryitem.atlasname = "images/sarkazdancer/sarkazdancer_doll.xml"
     inst:AddComponent("inspectable")
+    inst:AddComponent("inventoryitem")
+    inst:AddComponent("equippable")
 
-    inst.OnSave = OnSave
     inst.OnLoad = OnLoad
-
-    MakeHauntableLaunch(inst)
+    inst:DoTaskInTime(0, MigrateDoll)
 
     return inst
 end
-return Prefab('sarkazdancer_doll', fn, assets, prefabs)
+
+return Prefab("sarkazdancer_doll", fn)

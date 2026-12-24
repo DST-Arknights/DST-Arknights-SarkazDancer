@@ -63,17 +63,11 @@ Assets = {                                                        --引用美术
     Asset("IMAGE", "images/sarkazdancer/sarkazdancer_crown.tex"), --面纱
     Asset("ATLAS", "images/sarkazdancer/sarkazdancer_crown.xml"),
 
-    Asset("IMAGE", "images/sarkazdancer/sarkazdancer_doll.tex"), --斯卡蒂玩偶
-    Asset("ATLAS", "images/sarkazdancer/sarkazdancer_doll.xml"),
-
     Asset("IMAGE", "images/sarkazdancer/sarkazdancer_gown.tex"), --舞者的礼服
     Asset("ATLAS", "images/sarkazdancer/sarkazdancer_gown.xml"),
 
     Asset("IMAGE", "images/sarkazdancer/sarkazdancer_piece.tex"), --碎片
     Asset("ATLAS", "images/sarkazdancer/sarkazdancer_piece.xml"),
-
-    Asset("IMAGE", "images/sarkazdancer/sarkazdancer_pocket.tex"), --容器
-    Asset("ATLAS", "images/sarkazdancer/sarkazdancer_pocket.xml"),
 
     Asset("IMAGE", "images/sarkazdancer/sarkazdancer_skilloff.tex"), --技能点（未点亮）
     Asset("ATLAS", "images/sarkazdancer/sarkazdancer_skilloff.xml"),
@@ -107,9 +101,6 @@ Assets = {                                                        --引用美术
     Asset("ATLAS", "images/inventoryimages/turf_sarkazdancer_luminous_brick.xml"),
     Asset("IMAGE", "images/inventoryimages/turf_sarkazdancer_luminous_brick.tex"),
     Asset("ATLAS_BUILD", "images/inventoryimages/turf_sarkazdancer_luminous_brick.xml", 256),
-
-    Asset("SOUNDPACKAGE", "sound/sarkazdancer_doll.fev"), --bgm音效
-    Asset("SOUND", "sound/sarkazdancer_doll.fsb"),
 
     -- 月下舞步接入原版 set_music/soundtrack 类别，跟随游戏音乐音量和暂停混音。
     Asset("SOUNDPACKAGE", "sound/sarkazdancer_moon.fev"),

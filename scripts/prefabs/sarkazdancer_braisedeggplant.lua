@@ -26,11 +26,11 @@ local function fn()
 
     MakeInventoryFloatable(inst, "med", nil, 0.75)
     MakeInventoryPhysics(inst)
+    inst:AddTag("preparedfood")
     inst.entity:SetPristine()
     if not TheWorld.ismastersim then
         return inst
     end
-    inst:AddTag("preparedfood")
     inst:AddComponent("inventoryitem") --拾取
     inst.components.inventoryitem.imagename = "sarkazdancer_braisedeggplant"
     inst.components.inventoryitem.atlasname = "images/sarkazdancer/sarkazdancer_braisedeggplant.xml"

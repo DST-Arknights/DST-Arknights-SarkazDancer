@@ -38,7 +38,6 @@ local upgrades = { --升级项目描述
     amulet = "效果增加：可以作祟复活（仅一次）",
 }
 for k, v in pairs(upgrades) do
-    print(k, "=", v)
     STRINGS["sarkazdancer_gown_upgrade_" .. k] = v
 end
 
@@ -71,12 +70,6 @@ local items = {
         "你是否会梦见，魔王遗失的回忆？", --物品描述（专属检查）
         "你是否会梦见，魔王遗失的回忆？", --制造栏描述
     },
-    sarkazdancer_pocket = {
-        "神奇的小袋子", --中文名
-        "放条小鱼进去怎么样？", --通用检查
-        "放条小鱼进去怎么样？", --物品描述（专属检查）
-        "放条小鱼进去怎么样？", --制造栏描述
-    },
     sarkazdancer_thron = {
         "饮泣之刺", --中文名
         "如怨如慕，如泣如诉。", --通用检查
@@ -100,12 +93,6 @@ local items = {
         "暖暖的，很贴心。", --通用检查
         "暖暖的，很贴心。", --物品描述（专属检查）
         "暖暖的，很贴心。", --制造栏描述
-    },
-    sarkazdancer_doll = {
-        "斯卡蒂小玩偶", --中文名
-        "呀，可爱蒂蒂！", --通用检查
-        "呀，可爱蒂蒂！", --物品描述（专属检查）
-        "呀，可爱蒂蒂！", --制造栏描述
     },
     sarkazdancer_temporarycrown = {
         "或然面纱", --中文名
@@ -155,3 +142,10 @@ local items = {
 for name, data in pairs(items) do
     MakeItemString(string.upper(name), data)
 end
+
+-- 源枢内置道具的舞者专属检视语
+STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.ARK_POCKET = "放条小鱼进去怎么样？"
+STRINGS.CHARACTERS.SARKAZDANCER.DESCRIBE.ARK_SKADI_DOLL = {
+    GENERIC = "呀，可爱蒂蒂！",
+    UPGRADED = "呀，可爱蒂蒂！走起路来更轻快了。",
+}

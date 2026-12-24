@@ -23,11 +23,11 @@ local function fn()
 
     MakeInventoryFloatable(inst, "med", nil, 0.75)
     MakeInventoryPhysics(inst)
+    inst:AddTag("preparedfood")
     inst.entity:SetPristine()
     if not TheWorld.ismastersim then
         return inst
     end
-    inst:AddTag("preparedfood")
     inst:AddComponent("inspectable")
     inst:AddComponent("inventoryitem") --拾取
     inst.components.inventoryitem.imagename = "sarkazdancer_corbsoup"
@@ -43,7 +43,7 @@ local function fn()
 
 
     inst:AddComponent("perishable")
-    inst.components.perishable:SetPerishTime(TUNING.SARKAZDANCER_BRAISEDEGGPLANT_PERISHTIMETIME)
+    inst.components.perishable:SetPerishTime(TUNING.SARKAZDANCER_CORBSOUP_PERISHTIMETIME)
     inst.components.perishable:StartPerishing()
     inst.components.perishable.onperishreplacement = "spoiled_food"
 

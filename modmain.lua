@@ -7,6 +7,9 @@ GLOBAL.setmetatable(
     }
 )
 
+assert(ARK_ITEM_PACKAGE_LOADED,
+    "需要前置模组：源枢 (Arknights: Nexus)\nRequires prerequisite mod: Arknights: Nexus\nhttps://steamcommunity.com/sharedfiles/filedetails/?id=3677284770")
+
 modimport("scripts/main/sarkazdancer_tunings.lua")
 modimport("scripts/main/sarkazdancer_shadow_tech_rpcs.lua")
 modimport("scripts/main/sarkazdancer_assets.lua")
@@ -25,7 +28,6 @@ if not TheNet:IsDedicated() then
 end
 modimport("scripts/main/sarkazdancer_containers.lua")
 require("main/sarkazdancer_tables")
-GLOBAL.SoraAPI = env
 modimport('scripts/main/sarkazdancer_skins.lua')
 
 
