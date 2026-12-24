@@ -61,8 +61,6 @@ TUNING.SARKAZDANCER_TOOL_ATTACK_COST = GetModConfigData('sarkazdancer_tool_attac
 
 
 TUNING.sarkazdancer_skill_sanity = GetModConfigData('sarkazdancer_skill_sanity')
-TUNING.sarkazdancer_skill = GetModConfigData('sarkazdancer_skill') or 114
-TUNING.SARKAZDANCER_MOONDANCE_KEY = GetModConfigData('sarkazdancer_moondance_key') or 120
 TUNING.SARKAZDANCER_MOONDANCE_BGM_VOLUME = GetModConfigData('sarkazdancer_moondance_bgm_volume') or 1
 
 TUNING.STARTING_ITEM_IMAGE_OVERRIDE.sarkazdancer_gown = { --添加选人页面预制物图片
