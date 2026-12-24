@@ -95,6 +95,8 @@ Assets = {                                                        --引用美术
     Asset("ANIM", "anim/sarkazdancer.zip"),
     Asset("ANIM", "anim/sarkazdancer_items.zip"),
     Asset("ANIM", "anim/sarkazdancer_crown.zip"),
+    Asset("ANIM", "anim/sarkazdancerdance.zip"),
+    Asset("ANIM", "anim/sarkazdancerplayer.zip"),
     Asset("ANIM", "anim/sarkazdancer_luminous_brick.zip"),
 
     Asset("IMAGE", "levels/textures/sarkazdancer_luminous_brick.tex"),

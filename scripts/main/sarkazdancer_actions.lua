@@ -175,13 +175,11 @@ local function ForceMoonlessNight(doer)
             TheWorld:PushEvent("ms_forcenight", { duration = time_left })
             TheNet:Announce(STRINGS.SARKAZDANCER_CHANGEMOON)
         else
-            if doer then
-                if doer.components.timer:TimerExists('sarkazdancer_moonnew') then
-                    doer.components.timer:SetTimeLeft('sarkazdancer_moonnew', 555)
-                else
-                    doer.components.timer:StartTimer('sarkazdancer_moonnew', 555)
+            if doer ~= nil then
+                if doer.components.debuffable ~= nil then
+                    doer.components.debuffable:AddDebuff("sarkazdancer_moonnew_buff", "sarkazdancer_moonnew_buff")
                 end
-                if doer.components.talker then
+                if doer.components.talker ~= nil then
                     doer.components.talker:Say(STRINGS.SARKAZDANCER_CHANGEMOON_UNDERGROUND)
                 end
             end

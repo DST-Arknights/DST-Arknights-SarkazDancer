@@ -707,6 +707,9 @@ local function OnLoad(inst, data)
 	end
 
 	RefreshMaxStatModifiers(inst)
+	if inst._sarkazdancer_ensure_builtin_skills ~= nil then
+		inst:_sarkazdancer_ensure_builtin_skills()
+	end
 
 	inst._sarkazdancer_legacy_shadow_tech_recipes = nil
 end
@@ -749,10 +752,6 @@ local common_postinit = function(inst)
 	inst:AddTag("reader")                                -- 添加读者标签
 	inst:AddTag("monster")                               -- 添加怪物标签
 
-	inst._sarkazdancer_shadowstep_cd_end = net_float(inst.GUID,
-		"sarkazdancer.shadowstep_cd_end", "sarkazdancer_shadowstep_cd_dirty")
-	inst._sarkazdancer_moondance_cd_end = net_float(inst.GUID,
-		"sarkazdancer.moondance_cd_end", "sarkazdancer_moondance_cd_dirty")
 	-- Preserve an early RPC snapshot if it arrived during entity creation.
 	inst._sarkazdancer_nightvision = net_bool(inst.GUID,
 		"sarkazdancer.nightvision", "sarkazdancer_nightvision_dirty")
@@ -788,6 +787,35 @@ local master_postinit = function(inst)
 	inst.soundsname = "wendy"
 	inst.sarkazdancer_sarkazreduce = 0
 	inst:AddComponent("sarkazdancer_shadow_tech")
+
+	local DEFAULT_SKILL_IDS = { "sarkazdancer_shadowstep", "sarkazdancer_moondance" }
+	if inst.components.ark_skill == nil then
+		inst:AddComponent("ark_skill")
+	end
+	for _, skill_id in ipairs(DEFAULT_SKILL_IDS) do
+		inst.components.ark_skill:DeclareBuiltin(skill_id, { requiredElite = 1 })
+	end
+	inst._sarkazdancer_ensure_builtin_skills = function(player)
+		local ark_skill = player.components.ark_skill
+		if ark_skill == nil then
+			return
+		end
+		for _, skill_id in ipairs(DEFAULT_SKILL_IDS) do
+			if ark_skill:GetSkill(skill_id) == nil then
+				local skill = ark_skill:AddSkill(skill_id)
+				if skill ~= nil then
+					if not skill:IsUnlocked() then
+						skill:Unlock()
+					end
+					local lvl = skill:GetLevelConfig()
+					if lvl ~= nil and (lvl.activationEnergy or 0) > 0 and (skill.data.activationStacks or 0) < (lvl.maxActivationStacks or 1) then
+						skill:AddEnergyProgress(lvl.activationEnergy)
+					end
+				end
+			end
+		end
+	end
+	inst.OnNewSpawn = inst._sarkazdancer_ensure_builtin_skills
 
 	inst.customidleanim = customidleanimfn                                             -- 设置自定义闲置动画函数
 	inst.customidlestate = "waxwell_funnyidle"                                         -- 设置默认闲置动画状态

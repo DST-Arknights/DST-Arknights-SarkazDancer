@@ -6,8 +6,20 @@ local WORK_ACTIONS = {
     ACTIONS.NET,
 }
 
-local function RemoveBonus(inst)
-    local target = inst.components.debuff ~= nil and inst.components.debuff.target or nil
+local function ApplyBonus(inst, target)
+    if target == nil or not target:IsValid() then
+        return
+    end
+    if target.components.workmultiplier == nil then
+        target:AddComponent("workmultiplier")
+    end
+    for _, action in ipairs(WORK_ACTIONS) do
+        target.components.workmultiplier:AddMultiplier(action, 2, inst)
+    end
+end
+
+local function RemoveBonus(inst, target)
+    target = target or (inst.components.debuff ~= nil and inst.components.debuff.target or nil)
     if target ~= nil and target:IsValid() and target.components.workmultiplier ~= nil then
         for _, action in ipairs(WORK_ACTIONS) do
             target.components.workmultiplier:RemoveMultiplier(action, inst)
@@ -15,56 +27,24 @@ local function RemoveBonus(inst)
     end
 end
 
-local function OnAttached(inst, target)
-    inst.entity:SetParent(target.entity)
-    inst.Transform:SetPosition(0, 0, 0)
-
-    if target.components.workmultiplier == nil then
-        target:AddComponent("workmultiplier")
-    end
-    for _, action in ipairs(WORK_ACTIONS) do
-        target.components.workmultiplier:AddMultiplier(action, 2, inst)
-    end
-
-    inst.components.timer:StartTimer("duration", TUNING.SARKAZDANCER_HONEY_CRYSTAL_DURATION)
-end
-
-local function OnExtended(inst)
-    if inst.components.timer:TimerExists("duration") then
-        inst.components.timer:SetTimeLeft("duration", TUNING.SARKAZDANCER_HONEY_CRYSTAL_DURATION)
-    else
-        inst.components.timer:StartTimer("duration", TUNING.SARKAZDANCER_HONEY_CRYSTAL_DURATION)
-    end
-end
-
-local function OnDetached(inst)
-    RemoveBonus(inst)
-    inst:Remove()
-end
-
-local function OnTimerDone(inst, data)
-    if data.name == "duration" then
-        inst.components.debuff:Stop()
-    end
-end
-
-local function fn()
-    local inst = CreateEntity()
-    inst.entity:AddTransform()
-
-    inst:AddTag("CLASSIFIED")
-    inst.persists = false
-
-    inst:AddComponent("debuff")
-    inst.components.debuff:SetAttachedFn(OnAttached)
-    inst.components.debuff:SetExtendedFn(OnExtended)
-    inst.components.debuff:SetDetachedFn(OnDetached)
-
-    inst:AddComponent("timer")
-    inst:ListenForEvent("timerdone", OnTimerDone)
-    inst.OnRemoveEntity = RemoveBonus
-
-    return inst
-end
-
-return Prefab("sarkazdancer_honey_crystal_buff", fn)
+return ArkMakeBuff({
+    name = "sarkazdancer_honey_crystal_buff",
+    duration = TUNING.SARKAZDANCER_HONEY_CRYSTAL_DURATION,
+    icon_atlas = "images/sarkazdancer/skill_moondance.xml",
+    icon_image = "skill_moondance.tex",
+    title = function()
+        return (STRINGS.SARKAZDANCER_BUFFS and STRINGS.SARKAZDANCER_BUFFS.HONEY_CRYSTAL_TITLE) or "蜜晶祝福"
+    end,
+    description = function()
+        return (STRINGS.SARKAZDANCER_BUFFS and STRINGS.SARKAZDANCER_BUFFS.HONEY_CRYSTAL_DESC) or "劳作效率翻倍"
+    end,
+    OnAttached = function(inst, target)
+        ApplyBonus(inst, target)
+    end,
+    OnExtended = function(inst, target)
+        ApplyBonus(inst, target)
+    end,
+    OnDetached = function(inst, target)
+        RemoveBonus(inst, target)
+    end,
+})
