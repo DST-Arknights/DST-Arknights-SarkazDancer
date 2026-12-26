@@ -1,7 +1,7 @@
 --把这个箱子的建筑形态和物品形态分开，物品形态不能打开，可以种植在地上变成建筑，建筑能被收回，砸掉掉落物为8个绝望恐惧
 
 local assets = {
-    Asset("ANIM", "anim/sarkazdancer.zip"), Asset("ANIM", "anim/sarkazdancer_items.zip"),
+    Asset("ANIM", "anim/sarkazdancer.zip"), Asset("ANIM", "anim/sarkazdancer_chests.zip"),
     Asset("ATLAS", "images/sarkazdancer/sarkazdancer_chestjoklumarkar.xml"),
     Asset("IMAGE", "images/sarkazdancer/sarkazdancer_chestjoklumarkar.tex"),
     Asset("INV_IMAGE", "sarkazdancer_chestjoklumarkar")
@@ -93,7 +93,7 @@ inst:AddTag("sarkazdancer_chestjoklumarkar")
     inst.entity:AddSoundEmitter()
     inst.entity:AddNetwork()
     inst.AnimState:SetBank("sarkazdancer_chestjoklumarkar")
-    inst.AnimState:SetBuild('sarkazdancer_items')
+    inst.AnimState:SetBuild('sarkazdancer_chests')
     inst.AnimState:PlayAnimation("closed")
 
     MakeInventoryFloatable(inst, "med", nil, 0.75)
@@ -204,7 +204,7 @@ local function fn2()
     inst.entity:AddSoundEmitter()
     inst.entity:AddNetwork()
     inst.AnimState:SetBank("sarkazdancer_chestjoklumarkar")
-    inst.AnimState:SetBuild('sarkazdancer_items')
+    inst.AnimState:SetBuild('sarkazdancer_chests')
     inst.AnimState:PlayAnimation("closed")
 
     MakeInventoryFloatable(inst, "med", nil, 0.75)
@@ -240,5 +240,5 @@ local function fn2()
 end
 return Prefab('sarkazdancer_chestjoklumarkar', fn, assets, prefabs),
     Prefab('sarkazdancer_chestjoklumarkar_item', fn2, assets, prefabs),
-    MakePlacer('sarkazdancer_chestjoklumarkar_item_placer', "sarkazdancer_chestjoklumarkar", "sarkazdancer_items",
+    MakePlacer('sarkazdancer_chestjoklumarkar_item_placer', "sarkazdancer_chestjoklumarkar", "sarkazdancer_chests",
         "closed", nil, nil, nil, nil);
