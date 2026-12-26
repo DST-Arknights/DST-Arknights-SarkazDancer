@@ -797,8 +797,8 @@ end
 RegisterTargetSelector(SHADOWSTEP_SELECTOR_ID, AreaTargetSelector {
     range = SHADOWSTEP_DISTANCE,
     deployradius = 0,
-    reticuleprefab = "reticuleaoesmall",
-    pingprefab = "reticuleaoesmallping",
+    reticuleprefab = "sarkazdancer_shadowstep_reticule",
+    pingprefab = "sarkazdancer_shadowstep_reticuleping",
     validcolour = { 0.72, 0.35, 0.95, 1 },
     invalidcolour = { 0.5, 0, 0, 1 },
     validfn = function(inst, reticule, targetpos)
