@@ -82,7 +82,9 @@ Sarkazdancer_Gown_Data =
     amulet = {
         fn =
             function(inst, giver, isonload)
-                inst:AddComponent("hauntable")
+                if inst.components.hauntable == nil then
+                    inst:AddComponent("hauntable")
+                end
                 inst.components.hauntable:SetOnHauntFn(OnHaunt)
                 if (not isonload) and giver then
                     giver.components.talker:Say(STRINGS.sarkazdancer_gown_upgrade_amulet)

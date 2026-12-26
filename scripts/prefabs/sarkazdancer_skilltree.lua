@@ -149,6 +149,7 @@ local function BuildSkillsData(SkillTreeFns)
             desc = GetNodeText("1_1", "DESC", "可以将花瓣1：1互相转化为恶魔花瓣"),
             group = "sarkazdancer",
             root = true,
+            defaultfocus = true,
             tags = { "skill", "sarkazdancer_1_1" },
             icon = "sarkazdancer_skillon",
             onactivate = function(inst) --激活
