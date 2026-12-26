@@ -106,8 +106,13 @@ AddComponentAction(
     'EQUIPPED',
     'sarkazdancer_sabre',
     function(inst, doer, target, actions, right)
-        if
-            right and doer and inst:HasTag('sarkazdancer_sabre') and target:IsValid()
+        if right
+            and doer ~= nil
+            and inst:HasTag('sarkazdancer_sabre')
+            and target ~= nil
+            and target:IsValid()
+            and target ~= doer
+            and not doer:HasTag("sarkazdancer_moondance_waiting")
         then
             table.insert(actions, ACTIONS.SARKAZDANCER_SABRE_AREAATTACK)
         end

@@ -557,6 +557,30 @@ GLOBAL.c_sarkazdancer_test_moondance_clear = function()
     return removed
 end
 
+local function FindNearestInvitablePlayer(inviter)
+    if not IsAlivePlayer(inviter) then
+        return nil
+    end
+    local x, y, z = inviter.Transform:GetWorldPosition()
+    local candidates = TheSim:FindEntities(x, y, z, INVITE_DISTANCE,
+        { "player" }, { "playerghost", WAITING_TAG, "sarkazdancer_moondancing" })
+    local nearest = nil
+    local nearest_dsq = math.huge
+    for _, ent in ipairs(candidates) do
+        if ent ~= inviter
+            and IsAlivePlayer(ent)
+            and ent._sarkazdancer_dance_session == nil
+            and (ent.components.rider == nil or not ent.components.rider:IsRiding()) then
+            local dsq = inviter:GetDistanceSqToInst(ent)
+            if dsq < nearest_dsq then
+                nearest = ent
+                nearest_dsq = dsq
+            end
+        end
+    end
+    return nearest
+end
+
 EndWaiting = function(inst, go_idle)
     local waiting = inst ~= nil and inst._sarkazdancer_moondance_waiting or nil
     if waiting == nil or waiting.ended then
@@ -575,7 +599,7 @@ EndWaiting = function(inst, go_idle)
     if go_idle ~= false and inst.sg ~= nil and inst.sg:HasStateTag(WAITING_TAG) then
         inst.sg:GoToState("idle")
     end
-    if go_idle ~= false and waiting.skill ~= nil and waiting.skill:IsActivating() then
+    if waiting.skill ~= nil and waiting.skill:IsActivating() and not waiting.skill:GetState("dance_started") then
         waiting.skill:Cancel(true)
     end
 end
@@ -619,7 +643,7 @@ local function ValidateWaitingDance(inviter, waiting)
         if waiting.skill ~= nil then
             waiting.skill:SetState("cancelled_manually", true)
         end
-        Say(inviter, GetSkillText("MOONDANCE_CANCEL_DAYTIME", "天亮了，月下舞步已取消。"))
+        Say(inviter, GetSkillText("MOONDANCE_CANCEL_DAYTIME", "晨光已至，舞曲该落幕了。"))
         EndWaiting(inviter)
         return false
     end
@@ -639,7 +663,7 @@ local function ScheduleWaitingTimeout(inviter, waiting)
     waiting.timeout_task = inviter:DoTaskInTime(WAIT_TIMEOUT, function(player)
         waiting.timeout_task = nil
         if player._sarkazdancer_moondance_waiting == waiting then
-            Say(player, GetSkillText("MOONDANCE_NO_RESPONSE", "暂时没有舞伴回应。"))
+            Say(player, GetSkillText("MOONDANCE_NO_RESPONSE", "看来今夜无人愿随我起舞。"))
             EndWaiting(player)
         end
     end)
@@ -686,8 +710,8 @@ InviteWaitingDance = function(inviter, invitee)
     SendDanceClientEvent(invitee, "moondance_invitation", inviter,
         inviter:GetDisplayName() or inviter.name or "一位舞者")
     Say(inviter, string.format(
-        GetSkillText("MOONDANCE_INVITE_SENT", "已向 %s 发出邀请。"),
-        invitee:GetDisplayName() or invitee.name or "舞伴"))
+        GetSkillText("MOONDANCE_INVITE_SENT", "漫漫长夜……%s，可愿与我共舞一曲？"),
+        invitee:GetDisplayName() or invitee.name or "旅人"))
     return true
 end
 
@@ -720,8 +744,8 @@ local function RejectWaitingDance(partner, inviter)
     end
     SpawnRejectionIvyRing(partner)
     Say(inviter, string.format(
-        GetSkillText("MOONDANCE_REJECTED", "%s 拒绝了邀请。"),
-        partner:GetDisplayName() or partner.name or "舞伴"))
+        GetSkillText("MOONDANCE_REJECTED", "竟有人会拒绝萨卡兹的邀约吗……%s？"),
+        partner:GetDisplayName() or partner.name or "旅人"))
     EndWaiting(inviter)
     return true
 end
@@ -801,7 +825,7 @@ RegisterArkSkill({
     id = MOONDANCE_SKILL_ID,
     name = (STRINGS.SARKAZDANCER_SKILLS and STRINGS.SARKAZDANCER_SKILLS.MOONDANCE_NAME) or "月下舞步",
     desc = (STRINGS.SARKAZDANCER_SKILLS and STRINGS.SARKAZDANCER_SKILLS.MOONDANCE_DESC)
-        or "仅夜晚可用。进入等待态后右键自己独舞，或右键近距离玩家邀舞；再次按键可取消等待且不进入冷却。",
+        or "仅夜晚可用。周围无同伴时直接独舞；附近有同伴时自动邀请最近者共舞，等待期间再次施放可改为独舞，移动可取消且不进入冷却。",
     atlas = "images/sarkazdancer/skill_moondance.xml",
     image = "skill_moondance.tex",
     hotkey = KEY_X,
@@ -829,7 +853,19 @@ RegisterArkSkill({
         skill:ClearState()
         skill:SetState("dance_started", false)
         skill:SetState("cancelled_manually", false)
-        BeginWaiting(skill.inst, skill)
+        local inst = skill.inst
+        local nearest = FindNearestInvitablePlayer(inst)
+        if nearest == nil then
+            skill:SetState("dance_started", true)
+            if skill:IsActivating() then
+                skill:Cancel(true)
+            end
+            StartDance(inst, nil)
+            return
+        end
+        inst:ForceFacePoint(nearest.Transform:GetWorldPosition())
+        BeginWaiting(inst, skill)
+        InviteWaitingDance(inst, nearest)
     end,
     OnActivateEffect = function(skill, payload)
         if payload ~= nil and payload.source == "load" then
@@ -837,17 +873,13 @@ RegisterArkSkill({
         end
     end,
     OnRecast = function(skill)
-        skill:SetState("cancelled_manually", true)
-        EndWaiting(skill.inst)
-        if skill:IsActivating() then
-            skill:Cancel(true)
-        end
+        StartSoloWaitingDance(skill.inst)
     end,
     OnDeactivate = function(skill)
         local inst = skill.inst
         if not skill:GetState("dance_started") then
             if inst._sarkazdancer_moondance_waiting ~= nil and not skill:GetState("cancelled_manually") then
-                Say(inst, GetSkillText("MOONDANCE_NO_RESPONSE", "暂时没有舞伴回应。"))
+                Say(inst, GetSkillText("MOONDANCE_NO_RESPONSE", "看来今夜无人愿随我起舞。"))
             end
             EndWaiting(inst)
             skill:AddEnergyProgress(TUNING.SARKAZDANCER_MOONDANCE_COOLDOWN)
@@ -932,13 +964,14 @@ AddClientModRPCHandler("sarkazdancer", "moondance_invitation",
         local PopupDialogScreen = require "screens/redux/popupdialog"
         invitation_inviter = inviter
         invitation_popup = PopupDialogScreen(
-            GetSkillText("MOONDANCE_POPUP_TITLE", "月下舞步邀请"),
+            GetSkillText("MOONDANCE_POPUP_TITLE", "月下之邀"),
             string.format(
-                GetSkillText("MOONDANCE_POPUP_BODY", "%s 邀请你共舞。"),
-                inviter_name or "一位舞者"),
+                GetSkillText("MOONDANCE_POPUP_BODY",
+                    "夜色之下，%s 停下舞步，向你轻轻伸出了一只手。\n“漫漫长夜，享乐才刚刚开始——要与我共舞吗？”"),
+                inviter_name or "一位萨卡兹舞者"),
             {
                 {
-                    text = GetSkillText("MOONDANCE_POPUP_ACCEPT", "接受"),
+                    text = GetSkillText("MOONDANCE_POPUP_ACCEPT", "欣然赴约"),
                     cb = function()
                         CloseInvitationPopup(inviter)
                         local player = ThePlayer
@@ -957,7 +990,7 @@ AddClientModRPCHandler("sarkazdancer", "moondance_invitation",
                     end,
                 },
                 {
-                    text = GetSkillText("MOONDANCE_POPUP_REJECT", "拒绝"),
+                    text = GetSkillText("MOONDANCE_POPUP_REJECT", "摇手拒绝"),
                     cb = function()
                         CloseInvitationPopup(inviter)
                         SendModRPCToServer(MOD_RPC.sarkazdancer.moondance_reject, inviter)
@@ -1048,6 +1081,10 @@ local function MakeWaitingState()
         onexit = function(inst)
             inst.AnimState:SetDeltaTimeMultiplier(1)
             inst.Transform:SetFourFaced()
+            local waiting = inst._sarkazdancer_moondance_waiting
+            if waiting ~= nil and waiting.skill ~= nil and not waiting.skill:GetState("dance_started") then
+                waiting.skill:SetState("cancelled_manually", true)
+            end
             EndWaiting(inst, false)
         end,
         timeline = {
