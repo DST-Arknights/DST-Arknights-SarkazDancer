@@ -39,6 +39,8 @@ local prefabs =
 {
 	"waxwell_shadowstriker",     -- 影子攻击者
 	"shadowdancer",              -- 影子舞者
+	"reticuleaoesmall",
+	"reticuleaoesmallping",
 	"book_fx",                   -- 书籍特效
 	"book_fx_mount",             -- 骑马时的书籍特效
 	"waxwell_book_fx",           -- 麦斯威尔的书籍特效

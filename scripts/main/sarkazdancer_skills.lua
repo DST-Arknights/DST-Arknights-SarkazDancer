@@ -797,8 +797,8 @@ end
 RegisterTargetSelector(SHADOWSTEP_SELECTOR_ID, AreaTargetSelector {
     range = SHADOWSTEP_DISTANCE,
     deployradius = 0,
-    reticuleprefab = "reticule",
-    pingprefab = "reticuleping",
+    reticuleprefab = "reticuleaoesmall",
+    pingprefab = "reticuleaoesmallping",
     validcolour = { 0.72, 0.35, 0.95, 1 },
     invalidcolour = { 0.5, 0, 0, 1 },
     validfn = function(inst, reticule, targetpos)
@@ -808,6 +808,7 @@ RegisterTargetSelector(SHADOWSTEP_SELECTOR_ID, AreaTargetSelector {
         end
         return owner:GetDistanceSqToPoint(targetpos.x, 0, targetpos.z)
             <= SHADOWSTEP_DISTANCE * SHADOWSTEP_DISTANCE
+            and TheWorld.Map:IsPassableAtPoint(targetpos.x, 0, targetpos.z)
     end,
 })
 
