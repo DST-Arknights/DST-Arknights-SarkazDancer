@@ -1,6 +1,7 @@
 local CONSTANTS = require "ark_constants"
 
 local SHADOWSTEP_SKILL_ID = "sarkazdancer_shadowstep"
+local SHADOWSTEP_SELECTOR_ID = "sarkazdancer_shadowstep_aoe"
 local MOONDANCE_SKILL_ID = "sarkazdancer_moondance"
 local SHADOWSTEP_COOLDOWN = 10
 local SHADOWSTEP_NEW_MOON_COOLDOWN = 0.5
@@ -123,12 +124,43 @@ local function GrantShadowstepInvincibility(inst)
     end)
 end
 
+local function CanStartShadowstep(inst)
+    if not IsAlivePlayer(inst) then
+        return false
+    end
+    local new_moon = IsNewMoonActive(inst)
+    local sanity_cost = new_moon and (TUNING.sarkazdancer_skill_sanity / 2)
+        or TUNING.sarkazdancer_skill_sanity
+    if inst.components.sanity == nil or inst.components.sanity.current < sanity_cost then
+        return false, "ANNOUNCE_SARKAZDANCER_NOT_ENOUGH_SANITY"
+    end
+    return true
+end
+
+local function InterruptDanceForShadowstep(inst)
+    local waiting = inst._sarkazdancer_moondance_waiting
+    if waiting ~= nil then
+        if waiting.skill ~= nil then
+            waiting.skill:SetState("cancelled_manually", true)
+        end
+        EndWaiting(inst, true)
+    end
+    local session = inst._sarkazdancer_dance_session
+    if session ~= nil then
+        FinishDance(session, true, inst)
+        if inst.sg ~= nil and inst.sg:HasStateTag("sarkazdancer_moondance") then
+            inst.sg:GoToState("idle")
+        end
+    end
+end
+
 local function ExecuteShadowstep(inst, target_pos, new_moon)
     local sanity_cost = new_moon and (TUNING.sarkazdancer_skill_sanity / 2)
         or TUNING.sarkazdancer_skill_sanity
     if inst.components.sanity == nil or inst.components.sanity.current < sanity_cost then
         return false
     end
+    InterruptDanceForShadowstep(inst)
     inst.components.sanity:DoDelta(-sanity_cost)
 
     local x1, z1 = target_pos.x, target_pos.z
@@ -762,16 +794,34 @@ end
 -- ────────────────────────────────────────────────────────
 -- 接入源枢 ark_skill 框架
 -- ────────────────────────────────────────────────────────
+RegisterTargetSelector(SHADOWSTEP_SELECTOR_ID, AreaTargetSelector {
+    range = SHADOWSTEP_DISTANCE,
+    deployradius = 0,
+    reticuleprefab = "reticule",
+    pingprefab = "reticuleping",
+    validcolour = { 0.72, 0.35, 0.95, 1 },
+    invalidcolour = { 0.5, 0, 0, 1 },
+    validfn = function(inst, reticule, targetpos)
+        local owner = inst.entity:GetParent() or ThePlayer
+        if owner == nil or targetpos == nil then
+            return false
+        end
+        return owner:GetDistanceSqToPoint(targetpos.x, 0, targetpos.z)
+            <= SHADOWSTEP_DISTANCE * SHADOWSTEP_DISTANCE
+    end,
+})
+
 RegisterArkSkill({
     id = SHADOWSTEP_SKILL_ID,
     name = (STRINGS.SARKAZDANCER_SKILLS and STRINGS.SARKAZDANCER_SKILLS.SHADOWSTEP_NAME) or "暗影舞步",
     desc = (STRINGS.SARKAZDANCER_SKILLS and STRINGS.SARKAZDANCER_SKILLS.SHADOWSTEP_DESC)
-        or "瞬移至鼠标位置并释放暗影火，期间短暂无敌。\n月黑或暗影幕布下消耗减半、冷却缩短至 0.5 秒。",
+        or "选定目标位置瞬移并释放暗影火，期间短暂无敌。\n月黑或暗影幕布下消耗减半、冷却缩短至 0.5 秒。",
     atlas = "images/sarkazdancer/skill_shadowstep.xml",
     image = "skill_shadowstep.tex",
     hotkey = KEY_Z,
     activationMode = CONSTANTS.ACTIVATION_MODE.MANUAL,
     energyRecoveryMode = CONSTANTS.ENERGY_RECOVERY_MODE.AUTO,
+    targetSelector = SHADOWSTEP_SELECTOR_ID,
     learnable = false,
     hideBuffDuration = true,
     levels = {
@@ -781,22 +831,23 @@ RegisterArkSkill({
             maxActivationStacks = 1,
         },
     },
+    ActivateSelectorTest = function(skill)
+        return CanStartShadowstep(skill.inst)
+    end,
     ActivateTest = function(skill, params)
         local inst = skill.inst
+        local can, reason = CanStartShadowstep(inst)
+        if not can then
+            return false, reason
+        end
         local pos = params ~= nil and params.targetPos or nil
-        if not IsAlivePlayer(inst) or pos == nil then
+        if pos == nil then
             return false
         end
         local x0, _, z0 = inst.Transform:GetWorldPosition()
         if distsq(x0, z0, pos.x, pos.z) > SHADOWSTEP_DISTANCE * SHADOWSTEP_DISTANCE
             or not TheWorld.Map:IsPassableAtPoint(pos.x, 0, pos.z) then
             return false
-        end
-        local new_moon = IsNewMoonActive(inst)
-        local sanity_cost = new_moon and (TUNING.sarkazdancer_skill_sanity / 2)
-            or TUNING.sarkazdancer_skill_sanity
-        if inst.components.sanity == nil or inst.components.sanity.current < sanity_cost then
-            return false, "ANNOUNCE_SARKAZDANCER_NOT_ENOUGH_SANITY"
         end
         return true
     end,

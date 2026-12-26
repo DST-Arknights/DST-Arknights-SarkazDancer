@@ -158,8 +158,8 @@ msgid "暗影舞步"
 msgstr "Shadow Step"
 
 msgctxt "STRINGS.SARKAZDANCER_SKILLS.SHADOWSTEP_DESC"
-msgid "瞬移至鼠标位置并释放暗影火，期间短暂无敌。\n月黑或暗影幕布下消耗减半、冷却缩短至 0.5 秒。"
-msgstr "Blink to cursor, unleash shadow flames, and gain brief invincibility.\nHalf cost and 0.5s cooldown during new moon or Shadow Curtain."
+msgid "选定目标位置瞬移并释放暗影火，期间短暂无敌。\n月黑或暗影幕布下消耗减半、冷却缩短至 0.5 秒。"
+msgstr "Select a target location to blink, unleash shadow flames, and gain brief invincibility.\nHalf cost and 0.5s cooldown during new moon or Shadow Curtain."
 
 msgctxt "STRINGS.SARKAZDANCER_SKILLS.MOONDANCE_NAME"
 msgid "月下舞步"
