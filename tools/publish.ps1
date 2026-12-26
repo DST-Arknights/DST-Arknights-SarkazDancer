@@ -1,0 +1,28 @@
+﻿# 项目发布入口；公共流程和配置契约由 DST-Arknights-Nexus 统一实现。
+#
+# 用法:
+#   pwsh ./tools/publish.ps1 -DistOnly
+#   pwsh ./tools/publish.ps1 -Bump patch -ChangelogFile ./temp/release-notes.md
+
+$ErrorActionPreference = 'Stop'
+
+$projectConfig = @{
+    GitFiles = @(
+        'modinfo.lua'
+        'CHANGELOG.md'
+    )
+    LanguagesDir = 'languages'
+    WorkshopDeps = @{
+        'DST-Arknights-Nexus' = 'workshop-3677284770'
+    }
+}
+
+$sharedEntry = Join-Path $PSScriptRoot '..\..\DST-Arknights-Nexus\tools\publish.ps1'
+if (-not (Test-Path -LiteralPath $sharedEntry)) {
+    Write-Error "未找到源枢统一发布入口（相对路径）: $sharedEntry"
+    exit 1
+}
+$sharedEntry = (Resolve-Path -LiteralPath $sharedEntry).Path
+
+$projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+& $sharedEntry -ProjectRoot $projectRoot -ProjectConfig $projectConfig @args

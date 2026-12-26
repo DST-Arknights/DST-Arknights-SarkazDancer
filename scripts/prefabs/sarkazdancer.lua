@@ -1,8 +1,7 @@
 local MakePlayerCharacter = require "prefabs/player_common"
 
 local assets = {
-	Asset("ANIM", "anim/sarkazdancer.zip"), Asset("ANIM", "anim/sarkazdancer_items.zip"),
-	Asset("ANIM", "anim/sarkazdancer_items.zip"),
+	Asset("ANIM", "anim/sarkazdancer.zip"),
 	Asset("ANIM", "anim/sarkazdancer_items.zip"),
 	Asset("ANIM", "anim/sarkazdancer_mask.zip"),
 	Asset("SCRIPT", "scripts/prefabs/player_common.lua"),          -- 通用玩家脚本

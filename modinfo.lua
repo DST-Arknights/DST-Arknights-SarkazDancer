@@ -1,21 +1,45 @@
-name = "萨卡兹舞者"
+local function T(tbl)
+    return ChooseTranslationTable(tbl) or tbl["en"]
+end
+
+name = T({
+    en = "Sarkaz Dancer",
+    zh = "萨卡兹舞者",
+})
 author = "塔rua"
-version = "1.0.2" --版本
+version = "1.0.2"
 
-description = "当前版本: " .. version .. "\n\n" ..
-    "这里是mod的游戏内简介内容"
+-- 版本更新说明（由发布脚本自动维护，请勿手动编辑）
+local UPDATE_EN = [[
+v1.0.2 (2026-12-27)
+- Integrated with Arknights: Nexus (shared skills, buffs, modifiers, true damage, targeting, and bilingual i18n).
+- Migrated Pocket and Skadi Doll to the Nexus built-in versions with legacy save compatibility.
+]]
 
+local UPDATE_ZH = [[
+v1.0.2 (2026-12-27)
+- 接入「源枢」共用框架（技能栏、Buff 图标、属性修改器、标准真伤、敌我判定与双语本地化）。
+- 将「神奇的小袋子」与「斯卡蒂小玩偶」迁移至源枢内置版本，并保留旧存档兼容迁移。
+]]
 
-forumthread = ""
--- Mod在klei论坛的地址，没有可以留空，但不可删除
+description = T({
+    en = [[A DST character mod: Sarkaz Dancer, who weaves shadows into deadly grace beneath the veil of night.
+
+Requires: Arknights: Nexus (Workshop ID: 3677284770)
+
+Current version: ]] .. version .. "\n" .. UPDATE_EN,
+    zh = [[饥荒联机版角色模组：萨卡兹舞者，于漫漫长夜之中与暗影共舞。
+
+前置依赖：源枢 (Arknights: Nexus，工坊 ID：3677284770)
+
+当前版本: ]] .. version .. "\n" .. UPDATE_ZH,
+})
+
+forumthread = "https://steamcommunity.com/sharedfiles/filedetails/?id=3677284770"
 api_version = 10
--- Mod的API版本，当前联机版固定为10
 
 dst_compatible = true
--- 兼容联机版，因为是做联机版Mod，所以此项为true
 all_clients_require_mod = true
--- 要求所有客户端都下载此Mod。当有需要发送给客户端的自定义数据时，此项为true。
--- 所谓自定义数据有两类，一是自定义动画和图片，二是自定义的网络变量。
 dont_starve_compatible = false
 reign_of_giants_compatible = false
 
@@ -23,12 +47,9 @@ server_filter_tags = {
     "character", "arknights", "sarkazdancer", "萨卡兹舞者", "明日方舟"
 }
 icon_atlas = "modicon.xml"
--- Mod的图标xml文档路径，需要有对应文件存在，否则Mod图标会显示为空白
 icon = "modicon.tex"
--- Mod图标文件名称
 
-
-local function AddTitle(title) -- 给每个选项加标题
+local function AddTitle(title)
     return {
         name = "",
         label = title,
@@ -39,27 +60,32 @@ local function AddTitle(title) -- 给每个选项加标题
     }
 end
 
-configuration_options =
-{
-    AddTitle("语言 / Language"),
+configuration_options = {
+    AddTitle(T({ en = "Language", zh = "语言" })),
     {
         name = "language",
-        label = "语言 / Language",
-        hover = "选择模组显示语言 / Select mod language.",
+        label = T({ en = "Text Language", zh = "界面文本语言" }),
+        hover = T({
+            en = "Select mod text language (Auto follows game language).",
+            zh = "选择模组显示语言（自动跟随游戏语言）。",
+        }),
         options = {
-            { description = "自动 / Auto", data = "auto" },
-            { description = "简体中文", data = "zh" },
-            { description = "English", data = "en" },
+            { description = T({ en = "Auto (follow game)", zh = "自动（跟随游戏）" }), data = "auto" },
+            { description = T({ en = "Simplified Chinese", zh = "简体中文" }), data = "zh" },
+            { description = T({ en = "English", zh = "English" }), data = "en" },
         },
         default = "auto"
     },
-    AddTitle("声音"),
+    AddTitle(T({ en = "Audio", zh = "声音" })),
     {
         name = "sarkazdancer_moondance_bgm_volume",
-        label = "月下舞步 BGM 音量",
-        hover = "仅调整月下舞步的独立 BGM 音量。",
+        label = T({ en = "Moonlight Waltz BGM Volume", zh = "月下舞步 BGM 音量" }),
+        hover = T({
+            en = "Adjust only the standalone Moonlight Waltz BGM volume.",
+            zh = "仅调整月下舞步的独立 BGM 音量。",
+        }),
         options = {
-            { description = "关闭", data = 0 },
+            { description = T({ en = "Off", zh = "关闭" }), data = 0 },
             { description = "25%", data = 0.25 },
             { description = "50%", data = 0.5 },
             { description = "75%", data = 0.75 },
@@ -67,35 +93,41 @@ configuration_options =
         },
         default = 1
     },
-    AddTitle('数值调整'),
+    AddTitle(T({ en = "Balance", zh = "数值调整" })),
     {
         name = "sarkazdancer_skill_sanity",
-        label = "暗影舞步san消耗",
+        label = T({ en = "Shadow Step Sanity Cost", zh = "暗影舞步理智消耗" }),
         options = {
-            { description = "15", data = 15, hover = '月黑无限连' },
-            { description = "20", data = 20, hover = '轻松的消耗' },
-            { description = "25", data = 25, hover = '正常的消耗' },
+            { description = "15", data = 15 },
+            { description = "20", data = 20 },
+            { description = "25", data = 25 },
         },
         default = 25
     },
     {
         name = "sarkazdancer_health",
-        label = "最大生命上限",
-        hover = '使用饮泣之刺升级会翻倍。',
+        label = T({ en = "Initial Max Health", zh = "初始最大生命上限" }),
+        hover = T({
+            en = "Doubles upon using the Weeping Thorn for the first time.",
+            zh = "首次使用饮泣之刺升级时会翻倍。",
+        }),
         options = {
-            { description = "初始血量为1，后续可以升级", data = 1, hover = '诅咒之刃' },
-            { description = "5", data = 5, hover = 'M属性大爆发' },
-            { description = "25", data = 25, hover = '三分之一麦之力' },
-            { description = "50", data = 50, hover = '蓝毒' },
-            { description = "75", data = 75, hover = '一麦之力' },
-            { description = "100", data = 100, hover = '正常的血量' },
+            { description = T({ en = "1 (Upgradeable)", zh = "1（后续可升级）" }), data = 1 },
+            { description = "5", data = 5 },
+            { description = "25", data = 25 },
+            { description = "50", data = 50 },
+            { description = "75", data = 75 },
+            { description = "100", data = 100 },
         },
         default = 1
     },
     {
         name = "sarkazdancer_tool_attack_cost",
-        label = "手持工具攻击三维消耗",
-        hover = "使用装备在手部的工具攻击时，生命、饱食度和理智各减少该数值。",
+        label = T({ en = "Tool Attack Stat Cost", zh = "手持工具攻击三维消耗" }),
+        hover = T({
+            en = "Health, hunger, and sanity deducted per attack with a held tool.",
+            zh = "使用装备在手部的工具攻击时，生命、饱食度和理智各减少该数值。",
+        }),
         options = {
             { description = "0", data = 0 },
             { description = "1", data = 1 },
@@ -105,16 +137,16 @@ configuration_options =
     },
     {
         name = "sarkazdancer_sabre_finiteuse",
-        label = "无惧之刃是否具有耐久",
+        label = T({ en = "Fearless Blade Durability", zh = "无惧之刃耐久限制" }),
         options = {
-            { description = "有耐久限制", data = true },
-            { description = "无耐久限制", data = false },
+            { description = T({ en = "Finite", zh = "有耐久限制" }), data = true },
+            { description = T({ en = "Infinite", zh = "无耐久限制" }), data = false },
         },
         default = true
     },
     {
         name = "sarkazdancer_basereflect",
-        label = "反伤基础值",
+        label = T({ en = "Chest Reflect Base Damage", zh = "刺箱反伤基础值" }),
         options = {
             { description = "0",  data = 0 },
             { description = "5",  data = 5 },
@@ -125,7 +157,7 @@ configuration_options =
     },
     {
         name = "sarkazdancer_reflectpercent",
-        label = "反伤倍率",
+        label = T({ en = "Chest Reflect Multiplier", zh = "刺箱反伤倍率" }),
         options = {
             { description = "0.2", data = 0.2 },
             { description = "0.4", data = 0.4 },
@@ -133,4 +165,8 @@ configuration_options =
         },
         default = 0.4
     },
+}
+
+mod_dependencies = {
+    { ["DST-Arknights-Nexus"] = false },
 }

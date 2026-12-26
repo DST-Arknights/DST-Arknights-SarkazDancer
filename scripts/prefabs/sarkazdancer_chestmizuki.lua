@@ -1,7 +1,7 @@
 --把这个箱子的建筑形态和物品形态分开，物品形态不能打开，可以种植在地上变成建筑，建筑能被收回，砸掉掉落物为8个绝望恐惧
 
 local assets = {
-    Asset("ANIM", "anim/sarkazdancer.zip"), Asset("ANIM", "anim/sarkazdancer_items_1.zip"),
+    Asset("ANIM", "anim/sarkazdancer.zip"), Asset("ANIM", "anim/sarkazdancer_items.zip"),
     Asset("ATLAS", "images/sarkazdancer/sarkazdancer_chestmizuki.xml"),
     Asset("IMAGE", "images/sarkazdancer/sarkazdancer_chestmizuki.tex"),
     Asset("INV_IMAGE", "sarkazdancer_chestmizuki")

@@ -1,13 +1,5 @@
 RegisterInventoryItemAtlas("images/sarkazdancer/sarkazdancer_braisedeggplant.xml", "sarkazdancer_braisedeggplant.tex")
 RegisterInventoryItemAtlas("images/sarkazdancer/sarkazdancer_corbsoup.xml", "sarkazdancer_corbsoup.tex")
-Asset("ANIM", "anim/sarkazdancer.zip")
-Asset("ANIM", "anim/sarkazdancer_items.zip")
-Asset("ANIM", "anim/sarkazdancer_items1.zip")
-Asset("ATLAS",
-    "images/sarkazdancer/sarkazdancer_braisedeggplant.xml")
-Asset("IMAGE",
-    "images/sarkazdancer/sarkazdancer_braisedeggplant.tex")
-Asset("INV_IMAGE", "halloweenpotion_bravery_large")
 local cookers = {
     "cookpot",
     "portablecookpot",
