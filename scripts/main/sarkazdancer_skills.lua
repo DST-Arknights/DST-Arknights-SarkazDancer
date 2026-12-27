@@ -248,9 +248,6 @@ local function RemoveSessionCallbacks(session)
         if player ~= nil and player:IsValid() then
             player._sarkazdancer_dance_session = nil
             player:RemoveTag("sarkazdancer_moondancing")
-            if player.components.debuffable ~= nil then
-                player.components.debuffable:RemoveDebuff("sarkazdancer_moondance_buff")
-            end
         end
     end
 end
@@ -289,10 +286,14 @@ FinishDance = function(session, completed, exiting_player)
         end
     end
 
-    if completed and session.partner ~= nil and session.partner:IsValid()
-        and session.partner.components.debuffable ~= nil then
-        session.partner.components.debuffable:AddDebuff(
-            "sarkazdancer_honey_crystal_buff", "sarkazdancer_honey_crystal_buff")
+    if completed and session.partner ~= nil then
+        for _, member in ipairs(session.members) do
+            local player = member.player
+            if player ~= nil and player:IsValid() and player.components.debuffable ~= nil then
+                player.components.debuffable:AddDebuff(
+                    "sarkazdancer_honey_crystal_buff", "sarkazdancer_honey_crystal_buff")
+            end
+        end
     end
 
     RemoveSessionCallbacks(session)
@@ -399,9 +400,6 @@ local function StartDance(inviter, partner)
         StopSkadiDollMusicIfPlaying(player)
         player._sarkazdancer_dance_session = session
         player:AddTag("sarkazdancer_moondancing")
-        if player.components.debuffable ~= nil then
-            player.components.debuffable:AddDebuff("sarkazdancer_moondance_buff", "sarkazdancer_moondance_buff")
-        end
         player.components.locomotor:Stop()
         player.sg:GoToState(member.dance_state)
         local emitter = player.SoundEmitter
@@ -883,7 +881,7 @@ RegisterArkSkill({
     id = MOONDANCE_SKILL_ID,
     name = (STRINGS.SARKAZDANCER_SKILLS and STRINGS.SARKAZDANCER_SKILLS.MOONDANCE_NAME) or "月下舞步",
     desc = (STRINGS.SARKAZDANCER_SKILLS and STRINGS.SARKAZDANCER_SKILLS.MOONDANCE_DESC)
-        or "仅夜晚可用。起舞照明并消耗饱食度持续回复生命与理智。\n可邀请附近同伴共舞，共舞结束赠予同伴劳作效率翻倍祝福；拒绝者将遭荆棘惩戒。",
+        or "仅夜晚可用。起舞照明并消耗饱食度持续回复生命与理智。\n可邀请附近同伴共舞，共舞结束双方获得劳作效率翻倍祝福；拒绝者将遭荆棘惩戒。",
     atlas = "images/sarkazdancer/skill_moondance.xml",
     image = "skill_moondance.tex",
     hotkey = KEY_C,

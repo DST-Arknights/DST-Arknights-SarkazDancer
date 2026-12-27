@@ -166,8 +166,8 @@ msgid "月下舞步"
 msgstr "月下舞步"
 
 msgctxt "STRINGS.SARKAZDANCER_SKILLS.MOONDANCE_DESC"
-msgid "仅夜晚可用。起舞照明并消耗饱食度持续回复生命与理智。\n可邀请附近同伴共舞，共舞结束赠予同伴劳作效率翻倍祝福；拒绝者将遭荆棘惩戒。"
-msgstr "仅夜晚可用。起舞照明并消耗饱食度持续回复生命与理智。\n可邀请附近同伴共舞，共舞结束赠予同伴劳作效率翻倍祝福；拒绝者将遭荆棘惩戒。"
+msgid "仅夜晚可用。起舞照明并消耗饱食度持续回复生命与理智。\n可邀请附近同伴共舞，共舞结束双方获得劳作效率翻倍祝福；拒绝者将遭荆棘惩戒。"
+msgstr "仅夜晚可用。起舞照明并消耗饱食度持续回复生命与理智。\n可邀请附近同伴共舞，共舞结束双方获得劳作效率翻倍祝福；拒绝者将遭荆棘惩戒。"
 
 msgctxt "STRINGS.SARKAZDANCER_BUFFS.HONEY_CRYSTAL_TITLE"
 msgid "蜜晶祝福"
@@ -184,14 +184,6 @@ msgstr "暗影幕布"
 msgctxt "STRINGS.SARKAZDANCER_BUFFS.MOONNEW_DESC"
 msgid "暗影舞步视为月黑强化"
 msgstr "暗影舞步视为月黑强化"
-
-msgctxt "STRINGS.SARKAZDANCER_BUFFS.MOONDANCE_TITLE"
-msgid "月下舞步"
-msgstr "月下舞步"
-
-msgctxt "STRINGS.SARKAZDANCER_BUFFS.MOONDANCE_DESC"
-msgid "持续照明，每秒消耗饱食度回复生命与理智。\n移动即可结束起舞。"
-msgstr "持续照明，每秒消耗饱食度回复生命与理智。\n移动即可结束起舞。"
 
 msgctxt "STRINGS.SARKAZDANCER_UI.ACTION_SOLO_MOONDANCE"
 msgid "独舞"

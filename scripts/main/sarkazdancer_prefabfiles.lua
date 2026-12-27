@@ -17,7 +17,6 @@ PrefabFiles = {
     'sarkazdancer_chestmizuki',     --水月之箱
     'sarkazdancer_chestjoklumarkar', --萨米刺箱
     'sarkazdancer_honey_crystal_buff', --月下舞步蜂蜜水晶效果
-    'sarkazdancer_moondance_buff', --月下舞步进行中提示
     'sarkazdancer_moonnew_buff', --地下月黑状态
     'sarkazdancer_luminous_turf_light', --荧光砖地板光源
     "sarkazdancer_reticule",
