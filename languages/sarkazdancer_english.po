@@ -185,6 +185,14 @@ msgctxt "STRINGS.SARKAZDANCER_BUFFS.MOONNEW_DESC"
 msgid "暗影舞步视为月黑强化"
 msgstr "Shadow Step behaves as if under a new moon."
 
+msgctxt "STRINGS.SARKAZDANCER_BUFFS.MOONDANCE_TITLE"
+msgid "月下舞步"
+msgstr "Moonlit Steps"
+
+msgctxt "STRINGS.SARKAZDANCER_BUFFS.MOONDANCE_DESC"
+msgid "持续照明，每秒消耗饱食度回复生命与理智。\n移动即可结束起舞。"
+msgstr "Illuminates the area, spending hunger each second to restore health and sanity.\nMove to end the dance."
+
 msgctxt "STRINGS.SARKAZDANCER_UI.ACTION_SOLO_MOONDANCE"
 msgid "独舞"
 msgstr "Dance Solo"

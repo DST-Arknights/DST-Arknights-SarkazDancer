@@ -248,6 +248,9 @@ local function RemoveSessionCallbacks(session)
         if player ~= nil and player:IsValid() then
             player._sarkazdancer_dance_session = nil
             player:RemoveTag("sarkazdancer_moondancing")
+            if player.components.debuffable ~= nil then
+                player.components.debuffable:RemoveDebuff("sarkazdancer_moondance_buff")
+            end
         end
     end
 end
@@ -396,6 +399,9 @@ local function StartDance(inviter, partner)
         StopSkadiDollMusicIfPlaying(player)
         player._sarkazdancer_dance_session = session
         player:AddTag("sarkazdancer_moondancing")
+        if player.components.debuffable ~= nil then
+            player.components.debuffable:AddDebuff("sarkazdancer_moondance_buff", "sarkazdancer_moondance_buff")
+        end
         player.components.locomotor:Stop()
         player.sg:GoToState(member.dance_state)
         local emitter = player.SoundEmitter
