@@ -43,7 +43,7 @@ local function fn()
     inst.components.edible:SetOnEatenFn(OnEat)
 
     inst:AddComponent("perishable")
-    inst.components.perishable:SetPerishTime(480 * 60)
+    inst.components.perishable:SetPerishTime(TUNING.SARKAZDANCER_BRAISEDEGGPLANT_PERISHTIMETIME)
     inst.components.perishable:StartPerishing()
     inst.components.perishable.onperishreplacement = "spoiled_food"
 
